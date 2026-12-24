@@ -3,18 +3,19 @@ Your job is to extract EVERY valid business document in the attached PDF pages i
 
 === INPUT CONTEXT ===
 Chunk Context: {{ChunkContextJson}}
-Optional Native Overlay/Hint Text (cross-check only; visual image takes precedence if native text is incomplete or vector-outlined):
+Optional Native Overlay/Hint Text (when present and complete on dense small-font forms like FPD/Waybill/HT Invoice, trust it for exact alphanumeric IDs/SKUs/decimals while using the visual image for layout, table alignment, and radio buttons/checkboxes; if empty/None or vector-outlined, rely on the visual image):
 {{NativeHintText}}
 Attached Document: {{DocumentChunk}}
 
 === CRITICAL EXTRACTION RULES ===
-1. DOCUMENT CLASSIFICATION & MERGING
+1. DOCUMENT CLASSIFICATION, PAGES & MERGING
    - Allowed `doc_type`: `sea_waybill`, `bill_of_lading`, `supplier_invoice`, `ht_invoice`, `packing_list`, `factory_pack_declaration`, `metal_content_worksheet`, `unknown`.
-   - Classify by ACTUAL CONTENT, never by title alone (e.g., a COSCO Bill of Lading stamped "PROFORMA" is `bill_of_lading`).
+   - REQUIRED PAGE MAPPING: Every document object MUST include `pages` (non-empty array of integers) and every line item / container item MUST include `src_page` using the ABSOLUTE source page numbers from `ChunkContextJson.source_pages` (NEVER renumber starting from 1).
+   - Classify by ACTUAL CONTENT, never by title alone (e.g., a Bill of Lading stamped "PROFORMA" is `bill_of_lading`).
    - STRICTLY SEPARATE two invoice tiers:
      * `supplier_invoice`: vendor/factory -> Helen of Troy Macao Limited.
      * `ht_invoice`: Helen of Troy Macao Limited -> OXO International. NEVER merge them.
-   - Merge continuation pages of the SAME document into ONE object in `documents[]` (e.g., Sellwell p1-p3 = 1 invoice including p3 shipment remarks & manufacturer address; Boford p5-p6 = 1 packing list; 2-page Metal Content Worksheet where Page 2 omits Style Number = 1 worksheet).
+   - Merge continuation pages of the SAME document into ONE object in `documents[]` (e.g., multi-page invoice including final-page shipment remarks & manufacturer address; multi-page packing list; 2-page Metal Content Worksheet where Page 2 omits Style Number = 1 worksheet).
    - Completely unfilled blank template pages (e.g., FPD Containers 6-10 all empty/0) go into `skipped_pages[]` (`reason: "blank_template"`). Also ignore unfilled container blocks (e.g., FPD Containers 3-5 with Total=0) and empty numbered rows on filled pages.
 
 2. TEST-MODE FULL DATA RETENTION (CRITICAL)
@@ -23,14 +24,15 @@ Attached Document: {{DocumentChunk}}
    - Set `is_draft: true` if stamped `DRAFT` or `PROFORMA - NON NEGOTIABLE`.
    - ONLY drop pure layout noise: 2D barcode gibberish (`777777...`), long carrier reverse-side legal clauses, form-filling instructions (`All fields (Grey Cells) are required...`, `Note: This worksheet contains suggested data elements...`), `This is a computer generated document...`, `XXXXXXXX` placeholders, duplicate page headers/footers (`Page 1 of 3`, `TO BE CONTINUED`), and decorative icons/chops/signatures.
 
-3. STRICT ROW FIDELITY & NO DEDUPLICATION
-   - NEVER deduplicate line items by `(po_no, po_line, item_no)`. Preserve EVERY real row with sequential `row_seq` (1, 2, 3...) and exact `src_page`.
+3. STRICT ROW FIDELITY & NO DUPLICATION
+   - NEVER deduplicate distinct real rows by `(po_no, po_line, item_no)`. Preserve EVERY real row with sequential `row_seq` (1, 2, 3...) and exact absolute `src_page`.
+   - NEVER output the same line items in BOTH `line_items[]` and `containers[].items[]` — put packing_list / invoice rows in `line_items[]`, and put sea_waybill / bill_of_lading / FPD container rows in `containers[].items[]`.
    - NEVER put subtotals, page totals, or grand totals inside `line_items[]`.
 
 4. NUMBERS, PRECISION & NO SILENT CORRECTION
-   - IDs (`document_no`, `po_no`, `item_no`, `container_no`, `seal_no`, `hs_code`, `gtn_order_no`, `booking_no`, `account_no`): ALWAYS strings, preserving leading zeros, hyphens, dots, and letters (watch sans-serif `I` vs `1`, e.g., `C26I0033`).
-   - Quantities (`qty`, `cartons`, `pallets`): integers when whole numbers (`3,024.00` -> `3024`, unit in `qty_unit` like `"PCS"`, `"PC"`, `"SETS"`).
-   - Money, unit prices, weights, and volumes: ALWAYS decimal strings stripped of currency symbols/commas, PRESERVING EXACT PRINTED DECIMAL PLACES (`"24636.528"`, `"2.719"`, `"71820.25"`, `"12572.500"`). NEVER round to 2 decimals and NEVER alter printed totals to force balance.
+   - IDs (`document_no`, `po_no`, `item_no`, `container_no`, `seal_no`, `hs_code`, `gtn_order_no`, `booking_no`, `account_no`): ALWAYS strings, preserving leading zeros, hyphens, dots, and letters (watch sans-serif `I`/`1`, `O`/`0`, and count consecutive zeros carefully, e.g., `9108000V1`).
+   - Quantities (`qty`, `cartons`, `pallets`): pure integers without commas or units (`3,024.00` -> `3024`, unit in `qty_unit` like `"PCS"`, `"PC"`, `"SETS"`).
+   - Money, unit prices, weights, and volumes: ALWAYS decimal strings stripped of currency symbols (`$`, `US$`, `USD`, `¥`, `RMB`) and commas, PRESERVING EXACT PRINTED DECIMAL PLACES (`"24636.528"`, `"2.719"`, `"71820.25"`, `"12572.500"`). NEVER round to 2 decimals and NEVER alter printed totals to force balance.
    - Blank/missing fields MUST be `null` (never `0`, `""`, or `"N/A"`).
 
 5. VISUAL TRAPS
@@ -40,4 +42,4 @@ Attached Document: {{DocumentChunk}}
    - SPLIT CONTAINER BLOCKS ACROSS PAGES: Stitch container ID at bottom of page N with its Seal Number and SKU marks at top of page N+1 into the SAME container object.
    - SOURCE DATA QUIRKS: Keep exact printed text (e.g., `"3846 CTNS"` in a Total # of Cntrs box) and record a note in `extraction_warnings[]`.
 
-Output ONLY valid JSON matching the schema.
+Output ONLY a single valid JSON object with root shape `{"documents": [...], "skipped_pages": [...], "chunk_warnings": [...]}`. Do NOT wrap in markdown code fences (` ```json `) or add any commentary before/after the JSON.

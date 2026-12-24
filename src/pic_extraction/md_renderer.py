@@ -245,10 +245,19 @@ def render_markdown(pkg: dict[str, Any], qa: dict[str, Any]) -> str:
         if ship_bits:
             out.append("- **Shipment**: " + " | ".join(ship_bits))
 
-        # 单选圆圈状态（FPD 等）
+        # 单选圆圈状态（FPD 等，统一语义输出，不输出 Python True/False/None）
         radios = d.get("radio_selections")
-        if isinstance(radios, dict) and any(k for k in radios):
-            rbits = [f"`{k}`=`{v}`" for k, v in radios.items()]
+        if isinstance(radios, dict) and radios:
+            def _fmt_radio(val: Any) -> str:
+                if val is True:
+                    return "◉ true"
+                if val is False:
+                    return "○ false"
+                if val is None:
+                    return "○ 未勾选 (null)"
+                return str(val)
+
+            rbits = [f"`{k}`: {_fmt_radio(v)}" for k, v in radios.items()]
             out.append("- **Radio Selections (◉/○)**: " + " | ".join(rbits))
 
         out.append("")
@@ -281,12 +290,13 @@ def render_markdown(pkg: dict[str, Any], qa: dict[str, Any]) -> str:
 
         elif dt == "packing_list" and (d.get("line_items") or d.get("containers")):
             items = list(d.get("line_items") or [])
-            for c in d.get("containers") or []:
-                for it in c.get("items") or []:
-                    it_copy = dict(it)
-                    it_copy.setdefault("container_no", c.get("container_no"))
-                    it_copy.setdefault("seal_no", c.get("seal_no"))
-                    items.append(it_copy)
+            if not items:
+                for c in d.get("containers") or []:
+                    for it in c.get("items") or []:
+                        it_copy = dict(it)
+                        it_copy.setdefault("container_no", c.get("container_no"))
+                        it_copy.setdefault("seal_no", c.get("seal_no"))
+                        items.append(it_copy)
             out.append(f"### 装箱明细（{len(items)} 项，已区分单箱值与总计值）")
             out.append("| Row | Page | Container / Seal | PO# / Line | Item No. | Ctn Range | Cartons | Qty/Ctn | Total Qty | N.W./Ctn | Total N.W. | G.W./Ctn | Total G.W. | CBM |")
             out.append("|---:|---:|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
@@ -300,6 +310,19 @@ def render_markdown(pkg: dict[str, Any], qa: dict[str, Any]) -> str:
                     f"| {_esc(it.get('net_weight_kg'))} | {_esc(it.get('per_carton_gross_weight_kg'))} "
                     f"| {_esc(it.get('gross_weight_kg'))} | {_esc(it.get('measurement_cbm'))} |"
                 )
+            out.append("")
+
+        elif dt == "metal_content_worksheet" and d.get("worksheet_fields"):
+            wf = d["worksheet_fields"]
+            out.append("### 金属含量表字段")
+            out.append("| 字段 | 值 |")
+            out.append("|---|---|")
+            for k, v in wf.items():
+                if isinstance(v, dict):
+                    v_str = ", ".join(f"{sk}={sv}" for sk, sv in v.items() if sv is not None) or "—"
+                else:
+                    v_str = _esc(v)
+                out.append(f"| `{k}` | {v_str} |")
             out.append("")
 
         elif d.get("containers"):
@@ -332,19 +355,6 @@ def render_markdown(pkg: dict[str, Any], qa: dict[str, Any]) -> str:
                             f"| {_esc(it.get('gross_weight_kg'))} | {_esc(it.get('measurement_cbm'))} |"
                         )
                 out.append("")
-
-        elif dt == "metal_content_worksheet" and d.get("worksheet_fields"):
-            wf = d["worksheet_fields"]
-            out.append("### 金属含量表字段")
-            out.append("| 字段 | 值 |")
-            out.append("|---|---|")
-            for k, v in wf.items():
-                if isinstance(v, dict):
-                    v_str = ", ".join(f"{sk}={sv}" for sk, sv in v.items() if sv is not None) or "—"
-                else:
-                    v_str = _esc(v)
-                out.append(f"| `{k}` | {v_str} |")
-            out.append("")
 
         # 合计
         totals = d.get("totals") or {}

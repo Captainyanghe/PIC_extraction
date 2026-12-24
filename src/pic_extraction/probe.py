@@ -255,6 +255,13 @@ def probe_pdf(pdf_path: Path) -> list[PageProbe]:
                 requires_vision = True
                 doc_hint = "unknown"
                 recommended_model = "premium"
+            elif img_meta["full_bg"]:
+                # 全页扫描底图 + 外部预 OCR 隐藏文本层：强制走 premium 视觉，原生文本仅作辅助 hint
+                construction = "single_image_scan"
+                requires_vision = True
+                doc_hint = _detect_doc_hint(clean_text, rect_count, line_count)
+                recommended_model = "premium"
+                native_hint = clean_text[:3000]
             elif _is_fpd_blank_template(clean_text):
                 construction = "blank_template"
                 requires_vision = False

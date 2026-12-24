@@ -10,18 +10,46 @@ from typing import Any
 CONTAINER_RE = re.compile(r"^[A-Z]{4}\d{7}$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 HTS_RE = re.compile(r"^(\d{6}|\d{10}|\d{4}\.\d{2}\.\d{4})$")
+NUM_EXTRACT_RE = re.compile(r"^[(\-]?\s*(?:US\$|HK\$|USD|RMB|CNY|HKD|EUR|GBP|[$¥€£])?\s*([+-]?\d+(?:\.\d+)?)\s*\)?(?:\s*[A-Za-z%./]+)?$", re.IGNORECASE)
 
 
 def _to_decimal(val: Any) -> Decimal | None:
     if val is None or isinstance(val, bool):
         return None
-    s = str(val).strip().replace(",", "").replace("$", "").replace("USD", "").strip()
-    if not s:
+    if isinstance(val, Decimal):
+        return val
+    if isinstance(val, int):
+        return Decimal(val)
+    if isinstance(val, float):
+        return Decimal(str(val))
+    raw = str(val).strip()
+    if not raw:
         return None
+    neg_paren = raw.startswith("(") and raw.endswith(")")
+    s = raw.replace(",", "").strip()
+    m = NUM_EXTRACT_RE.match(s)
+    if m:
+        num_str = m.group(1)
+        try:
+            d = Decimal(num_str)
+            if neg_paren or (s.startswith("-") and not num_str.startswith("-")):
+                d = -abs(d)
+            return d
+        except InvalidOperation:
+            return None
     try:
         return Decimal(s)
     except InvalidOperation:
         return None
+
+
+def _to_int(val: Any) -> int | None:
+    d = _to_decimal(val)
+    if d is None:
+        return None
+    if d == d.to_integral_value():
+        return int(d)
+    return None
 
 
 def _decimal_places(val: Any) -> int:
@@ -51,28 +79,24 @@ def _all_doc_items(doc: dict[str, Any]) -> list[dict[str, Any]]:
 
 def _doc_total_qty(doc: dict[str, Any]) -> int | None:
     items = _all_doc_items(doc)
-    qtys = [int(x["qty"]) for x in items if x.get("qty") is not None]
+    qtys = [q for x in items if (q := _to_int(x.get("qty"))) is not None]
     if qtys:
         return sum(qtys)
     totals = doc.get("totals") or {}
-    if totals.get("qty") is not None:
-        return int(totals["qty"])
-    return None
+    return _to_int(totals.get("qty"))
 
 
 def _doc_total_cartons(doc: dict[str, Any]) -> int | None:
     items = _all_doc_items(doc)
-    ctns = [int(x["cartons"]) for x in items if x.get("cartons") is not None]
+    ctns = [c for x in items if (c := _to_int(x.get("cartons"))) is not None]
     if ctns:
         return sum(ctns)
     containers = doc.get("containers") or []
-    c_ctns = [int(c["cartons"]) for c in containers if c.get("cartons") is not None]
+    c_ctns = [cv for c in containers if (cv := _to_int(c.get("cartons"))) is not None]
     if c_ctns:
         return sum(c_ctns)
     totals = doc.get("totals") or {}
-    if totals.get("cartons") is not None:
-        return int(totals["cartons"])
-    return None
+    return _to_int(totals.get("cartons"))
 
 
 def _doc_total_gross_weight(doc: dict[str, Any]) -> Decimal | None:
@@ -109,9 +133,9 @@ def _sku_qty_map(doc: dict[str, Any]) -> dict[str, int]:
     acc: dict[str, int] = defaultdict(int)
     for item in _all_doc_items(doc):
         sku = item.get("item_no")
-        qty = item.get("qty")
+        qty = _to_int(item.get("qty"))
         if sku and qty is not None:
-            acc[str(sku).strip()] += int(qty)
+            acc[str(sku).strip()] += qty
     return dict(acc)
 
 
@@ -133,6 +157,38 @@ def validate_package(pkg: dict[str, Any]) -> dict[str, Any]:
         # 收集提取阶段告警
         for ew in doc.get("extraction_warnings") or []:
             warnings.append({"code": "EXTRACTION_NOTE", "doc_id": doc_id, "pages": pages, "message": str(ew)})
+
+        # 结构性完整性检查：发票/装箱单不可空明细“假通过”
+        if dt in ("supplier_invoice", "ht_invoice") and not items:
+            checks.append(
+                {
+                    "id": f"chk-{doc_id}-{'r08' if dt == 'ht_invoice' else 'r01'}-non-empty",
+                    "rule": "R08" if dt == "ht_invoice" else "R01",
+                    "doc_id": doc_id,
+                    "type": "invoice_line_items_non_empty",
+                    "status": "fail",
+                    "expected": ">=1 line_items",
+                    "actual": "0 line_items",
+                    "delta": "-1",
+                    "pages": pages,
+                    "message": "Invoice extracted with 0 line_items.",
+                }
+            )
+        if dt == "packing_list" and not items:
+            checks.append(
+                {
+                    "id": f"chk-{doc_id}-r04-non-empty",
+                    "rule": "R04",
+                    "doc_id": doc_id,
+                    "type": "packing_list_items_non_empty",
+                    "status": "fail",
+                    "expected": ">=1 line_items",
+                    "actual": "0 line_items",
+                    "delta": "-1",
+                    "pages": pages,
+                    "message": "Packing list extracted with 0 items.",
+                }
+            )
 
         # R01 / R08(行)：发票行金额乘积校验
         if dt in ("supplier_invoice", "ht_invoice") and items:
@@ -217,8 +273,11 @@ def validate_package(pkg: dict[str, Any]) -> dict[str, Any]:
                         f"unrounded sum {_fmt(unrounded_sum)} rounds exactly to printed total {_fmt(printed_total)}."
                     )
                 elif abs(delta) <= max_tol:
-                    tot_status = "pass_with_tolerance"
-                    msg = f"Delta {_fmt(delta)} within tolerance <= {_fmt(max_tol)}."
+                    tot_status = "warning"
+                    msg = (
+                        f"Delta {_fmt(delta)} within <= {_fmt(max_tol)}, but unrounded sum "
+                        f"{_fmt(unrounded_sum)} rounds to {_fmt(unrounded_rounded)} != printed {_fmt(printed_total)}."
+                    )
                 else:
                     tot_status = "fail"
                     msg = f"Total mismatch: printed_sum={_fmt(printed_sum)}, unrounded={_fmt(unrounded_sum)}, printed_total={_fmt(printed_total)}."
@@ -269,7 +328,8 @@ def validate_package(pkg: dict[str, Any]) -> dict[str, Any]:
                     continue
                 act = sum(vals, Decimal("0"))
                 diff = act - exp
-                st = "pass" if diff == 0 else ("pass_with_tolerance" if abs(diff) <= Decimal("0.05") else "fail")
+                r03_tol = Decimal("0") if field_name in ("cartons", "qty") else Decimal("0.05")
+                st = "pass" if diff == 0 else ("pass_with_tolerance" if abs(diff) <= r03_tol else "fail")
                 checks.append(
                     {
                         "id": f"chk-{doc_id}-r03-p{pno}-{field_name}",
@@ -329,21 +389,23 @@ def validate_package(pkg: dict[str, Any]) -> dict[str, Any]:
                     }
                 )
 
-        # R09：行标识完整性
-        missing_id_rows = [
-            it for it in items if not it.get("row_id") or not it.get("row_seq") or not it.get("src_page") or not it.get("item_no")
+        # R09：行标识完整性（追溯键 row_id/row_seq/src_page 缺失判 fail；仅 item_no 缺失如运费行降为 warning）
+        missing_trace_rows = [
+            it for it in items if not it.get("row_id") or not it.get("row_seq") or not it.get("src_page")
         ]
+        missing_sku_rows = [it for it in items if not it.get("item_no")]
         if items:
+            r09_status = "fail" if missing_trace_rows else ("warning" if missing_sku_rows else "pass")
             checks.append(
                 {
                     "id": f"chk-{doc_id}-r09-row-ids",
                     "rule": "R09",
                     "doc_id": doc_id,
                     "type": "row_identity_completeness",
-                    "status": "pass" if not missing_id_rows else "fail",
+                    "status": r09_status,
                     "expected": str(len(items)),
-                    "actual": str(len(items) - len(missing_id_rows)),
-                    "delta": str(-len(missing_id_rows)),
+                    "actual": str(len(items) - len(missing_trace_rows)),
+                    "delta": str(-len(missing_trace_rows)) if missing_trace_rows else f"{len(missing_sku_rows)} no item_no",
                     "pages": pages,
                 }
             )
@@ -412,12 +474,44 @@ def validate_package(pkg: dict[str, Any]) -> dict[str, Any]:
     for d in docs:
         by_type[d.get("doc_type", "unknown")].append(d)
 
-    # R05：Supplier Invoice vs Packing List vs FPD 总件数/总箱数核对
-    inv_qty = sum((_doc_total_qty(d) or 0) for d in by_type["supplier_invoice"]) if by_type["supplier_invoice"] else None
-    pl_qty = sum((_doc_total_qty(d) or 0) for d in by_type["packing_list"]) if by_type["packing_list"] else None
-    fpd_qty = sum((_doc_total_qty(d) or 0) for d in by_type["factory_pack_declaration"]) if by_type["factory_pack_declaration"] else None
-    pl_ctns = sum((_doc_total_cartons(d) or 0) for d in by_type["packing_list"]) if by_type["packing_list"] else None
-    fpd_ctns = sum((_doc_total_cartons(d) or 0) for d in by_type["factory_pack_declaration"]) if by_type["factory_pack_declaration"] else None
+    def _sum_complete_int(doc_list: list[dict[str, Any]], fn: Any, label: str) -> int | None:
+        if not doc_list:
+            return None
+        vals = [fn(d) for d in doc_list]
+        if any(v is None for v in vals):
+            warnings.append(
+                {
+                    "code": "MISSING_CROSS_DOC_METRIC",
+                    "doc_id": "package",
+                    "pages": [],
+                    "message": f"Incomplete {label} across {len(doc_list)} doc(s); skipped cross-doc comparison.",
+                }
+            )
+            return None
+        return sum(vals)
+
+    def _sum_complete_dec(doc_list: list[dict[str, Any]], fn: Any, label: str) -> Decimal | None:
+        if not doc_list:
+            return None
+        vals = [fn(d) for d in doc_list]
+        if any(v is None for v in vals):
+            warnings.append(
+                {
+                    "code": "MISSING_CROSS_DOC_METRIC",
+                    "doc_id": "package",
+                    "pages": [],
+                    "message": f"Incomplete {label} across {len(doc_list)} doc(s); skipped cross-doc comparison.",
+                }
+            )
+            return None
+        return sum(vals, Decimal("0"))
+
+    # R05：Supplier Invoice vs Packing List vs FPD 总件数/总箱数核对（缺值不再按 0 误算）
+    inv_qty = _sum_complete_int(by_type["supplier_invoice"], _doc_total_qty, "supplier_invoice.qty")
+    pl_qty = _sum_complete_int(by_type["packing_list"], _doc_total_qty, "packing_list.qty")
+    fpd_qty = _sum_complete_int(by_type["factory_pack_declaration"], _doc_total_qty, "fpd.qty")
+    pl_ctns = _sum_complete_int(by_type["packing_list"], _doc_total_cartons, "packing_list.cartons")
+    fpd_ctns = _sum_complete_int(by_type["factory_pack_declaration"], _doc_total_cartons, "fpd.cartons")
 
     qty_pairs = [(k, v) for k, v in (("supplier_invoice", inv_qty), ("packing_list", pl_qty), ("fpd", fpd_qty)) if v is not None]
     if len(qty_pairs) >= 2:
@@ -453,41 +547,43 @@ def validate_package(pkg: dict[str, Any]) -> dict[str, Any]:
     # R06：Packing List / FPD vs Sea Waybill / B/L 毛重与体积核对
     transport_docs = by_type["sea_waybill"] + by_type["bill_of_lading"]
     if transport_docs:
-        t_gw = sum((_doc_total_gross_weight(d) or Decimal("0")) for d in transport_docs)
-        t_cbm = sum((_doc_total_cbm(d) or Decimal("0")) for d in transport_docs)
+        t_gw = _sum_complete_dec(transport_docs, _doc_total_gross_weight, "transport.gross_weight_kg")
+        t_cbm = _sum_complete_dec(transport_docs, _doc_total_cbm, "transport.measurement_cbm")
         ref_docs = by_type["packing_list"] or by_type["factory_pack_declaration"]
-        if ref_docs and t_gw > 0:
-            r_gw = sum((_doc_total_gross_weight(d) or Decimal("0")) for d in ref_docs)
-            diff_gw = r_gw - t_gw
-            checks.append(
-                {
-                    "id": "chk-pkg-r06-gross-weight",
-                    "rule": "R06",
-                    "doc_id": "package",
-                    "type": "cross_doc_gross_weight_kg",
-                    "status": "pass" if diff_gw == 0 else ("pass_with_tolerance" if abs(diff_gw) <= Decimal("0.1") else "warning"),
-                    "expected": _fmt(t_gw),
-                    "actual": _fmt(r_gw),
-                    "delta": _fmt(diff_gw),
-                    "pages": [],
-                }
-            )
-        if ref_docs and t_cbm > 0:
-            r_cbm = sum((_doc_total_cbm(d) or Decimal("0")) for d in ref_docs)
-            diff_cbm = r_cbm - t_cbm
-            checks.append(
-                {
-                    "id": "chk-pkg-r06-cbm",
-                    "rule": "R06",
-                    "doc_id": "package",
-                    "type": "cross_doc_measurement_cbm",
-                    "status": "pass" if diff_cbm == 0 else ("pass_with_tolerance" if abs(diff_cbm) <= Decimal("0.05") else "warning"),
-                    "expected": _fmt(t_cbm),
-                    "actual": _fmt(r_cbm),
-                    "delta": _fmt(diff_cbm),
-                    "pages": [],
-                }
-            )
+        if ref_docs and t_gw is not None and t_gw > 0:
+            r_gw = _sum_complete_dec(ref_docs, _doc_total_gross_weight, "ref.gross_weight_kg")
+            if r_gw is not None:
+                diff_gw = r_gw - t_gw
+                checks.append(
+                    {
+                        "id": "chk-pkg-r06-gross-weight",
+                        "rule": "R06",
+                        "doc_id": "package",
+                        "type": "cross_doc_gross_weight_kg",
+                        "status": "pass" if diff_gw == 0 else ("pass_with_tolerance" if abs(diff_gw) <= Decimal("0.1") else "warning"),
+                        "expected": _fmt(t_gw),
+                        "actual": _fmt(r_gw),
+                        "delta": _fmt(diff_gw),
+                        "pages": [],
+                    }
+                )
+        if ref_docs and t_cbm is not None and t_cbm > 0:
+            r_cbm = _sum_complete_dec(ref_docs, _doc_total_cbm, "ref.measurement_cbm")
+            if r_cbm is not None:
+                diff_cbm = r_cbm - t_cbm
+                checks.append(
+                    {
+                        "id": "chk-pkg-r06-cbm",
+                        "rule": "R06",
+                        "doc_id": "package",
+                        "type": "cross_doc_measurement_cbm",
+                        "status": "pass" if diff_cbm == 0 else ("pass_with_tolerance" if abs(diff_cbm) <= Decimal("0.05") else "warning"),
+                        "expected": _fmt(t_cbm),
+                        "actual": _fmt(r_cbm),
+                        "delta": _fmt(diff_cbm),
+                        "pages": [],
+                    }
+                )
 
     # R07：Supplier Invoice vs H&T Invoice 按 SKU 核对件数（不比对金额）
     if by_type["supplier_invoice"] and by_type["ht_invoice"]:
@@ -512,6 +608,24 @@ def validate_package(pkg: dict[str, Any]) -> dict[str, Any]:
                 "delta": str(sum(ht_skus.values()) - sum(sup_skus.values())),
                 "pages": [],
                 "message": "Per-SKU qty exact match across both invoice tiers (amounts intentionally not compared)." if same else "SKU quantity mismatch between supplier_invoice and ht_invoice.",
+            }
+        )
+
+    # 切片完整性检查：存在缺失或非法切片输出时强制判 fail
+    bad_chunks = [w for w in warnings if w.get("code") in ("MISSING_CHUNK_OUTPUT", "INVALID_CHUNK_OUTPUT")]
+    if bad_chunks:
+        checks.append(
+            {
+                "id": "chk-pkg-r13-chunks-complete",
+                "rule": "R13",
+                "doc_id": "package",
+                "type": "chunk_outputs_completeness",
+                "status": "fail",
+                "expected": "all chunks valid",
+                "actual": f"{len(bad_chunks)} missing/invalid chunks",
+                "delta": str(-len(bad_chunks)),
+                "pages": [p for w in bad_chunks for p in (w.get("pages") or [])],
+                "message": "; ".join(w.get("message", "") for w in bad_chunks),
             }
         )
 

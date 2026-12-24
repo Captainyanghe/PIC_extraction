@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import copy
+import json
 import re
 from typing import Any
 
 from . import __version__
 
 CID_RE = re.compile(r"\(cid:\d+\)")
+CODE_FENCE_RE = re.compile(r"^\s*```(?:json)?\s*\n?(.*?)\n?\s*```\s*$", re.DOTALL | re.IGNORECASE)
 NULL_SENTINELS = {"", "n/a", "na", "none", "null", "-"}
 
 
@@ -32,15 +34,24 @@ def _clean_value(val: Any, preserve_dash: bool = False) -> Any:
     return val
 
 
-def _map_page(page_val: int | None, source_pages: list[int]) -> int | None:
-    if page_val is None:
-        return source_pages[0] if source_pages else None
+def _map_page(page_val: Any, source_pages: list[int]) -> int | None:
+    if page_val is None or isinstance(page_val, bool):
+        return None
+    if isinstance(page_val, str):
+        s = page_val.strip()
+        if s.isdigit():
+            page_val = int(s)
+        else:
+            return None
+    if not isinstance(page_val, int):
+        return None
     if page_val in source_pages:
         return page_val
-    # 若模型输出的是切片内 1-based 相对页码，映射到源 PDF 真实页码
-    if 1 <= page_val <= len(source_pages):
+    # 仅当不会与绝对页码冲突时（如切片 [4,5,6] 收到 1,2,3），将 1-based 相对页码映射到源页码
+    if 1 <= page_val <= len(source_pages) and 1 not in source_pages:
         return source_pages[page_val - 1]
-    return page_val
+    # 越界页码（如 99）不再原样返回，避免制造不存在页码
+    return None
 
 
 def _merge_non_null_dict(dst: dict[str, Any] | None, src: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -123,6 +134,14 @@ def _can_merge_docs(prev: dict[str, Any], cur: dict[str, Any]) -> bool:
         cur_pages = cur.get("pages") or []
         if prev_pages and cur_pages and cur_pages[0] == prev_pages[-1] + 1:
             return True
+    # 发票/装箱单/FPD 跨切片无单号续页（页码紧邻且前页尚未闭合总额）
+    if dt in ("supplier_invoice", "ht_invoice", "packing_list", "factory_pack_declaration") and not cur_no:
+        prev_pages = prev.get("pages") or []
+        cur_pages = cur.get("pages") or []
+        if prev_pages and cur_pages and cur_pages[0] == prev_pages[-1] + 1:
+            prev_tot = prev.get("totals") or {}
+            if dt in ("packing_list", "factory_pack_declaration") or not prev_tot.get("amount"):
+                return True
     return False
 
 
@@ -148,8 +167,25 @@ def _merge_two_docs(prev: dict[str, Any], cur: dict[str, Any]) -> dict[str, Any]
     ):
         prev[obj_key] = _merge_non_null_dict(prev.get(obj_key), cur.get(obj_key))
 
-    for list_key in ("notify_parties", "line_items", "page_subtotals", "notes", "extraction_warnings"):
+    for list_key in ("notify_parties", "line_items", "page_subtotals"):
         prev.setdefault(list_key, []).extend(cur.get(list_key) or [])
+
+    # notes 与 extraction_warnings 合并时去重
+    existing_notes = {
+        (n.get("label"), n.get("value")) if isinstance(n, dict) else (None, str(n))
+        for n in (prev.get("notes") or [])
+    }
+    for n in cur.get("notes") or []:
+        sig = (n.get("label"), n.get("value")) if isinstance(n, dict) else (None, str(n))
+        if sig not in existing_notes:
+            prev.setdefault("notes", []).append(n)
+            existing_notes.add(sig)
+
+    existing_warns = {str(w) for w in (prev.get("extraction_warnings") or [])}
+    for w in cur.get("extraction_warnings") or []:
+        if str(w) not in existing_warns:
+            prev.setdefault("extraction_warnings", []).append(w)
+            existing_warns.add(str(w))
 
     if cur.get("containers"):
         prev["containers"] = _merge_containers(prev.get("containers") or [], cur["containers"])
@@ -158,7 +194,7 @@ def _merge_two_docs(prev: dict[str, Any], cur: dict[str, Any]) -> dict[str, Any]
 
 
 def _unwrap_ai_builder_items(val: Any) -> Any:
-    """解包 Power Automate AI Builder 自动包裹的 [{"item": x}] 数组结构。"""
+    """解包 Power Automate AI Builder 自动包裹的 {"item": x} 对象或 [{"item": x}] 数组结构。"""
     if isinstance(val, list):
         out = []
         for x in val:
@@ -168,6 +204,8 @@ def _unwrap_ai_builder_items(val: Any) -> Any:
                 out.append(_unwrap_ai_builder_items(x))
         return out
     if isinstance(val, dict):
+        if set(val.keys()) == {"item"}:
+            return _unwrap_ai_builder_items(val["item"])
         return {k: _unwrap_ai_builder_items(v) for k, v in val.items()}
     return val
 
@@ -273,9 +311,16 @@ def _normalize_container(raw: dict[str, Any], source_pages: list[int]) -> dict[s
 
 def _normalize_chunk_doc(doc: dict[str, Any], source_pages: list[int], chunk_meta: dict[str, Any]) -> dict[str, Any]:
     d = _clean_value(_unwrap_ai_builder_items(copy.deepcopy(doc)))
-    raw_pages = d.get("pages") or d.get("src_pages") or d.get("source_pages") or source_pages
-    mapped_pages = sorted({p for p in (_map_page(x, source_pages) for x in raw_pages if isinstance(x, int)) if p is not None})
-    d["pages"] = mapped_pages or list(source_pages)
+    explicit_pages = d.get("pages") or d.get("src_pages") or d.get("source_pages")
+    if isinstance(explicit_pages, int):
+        explicit_pages = [explicit_pages]
+    mapped_pages = (
+        sorted({p for p in (_map_page(x, source_pages) for x in explicit_pages) if p is not None})
+        if isinstance(explicit_pages, list)
+        else []
+    )
+    d["_pages_explicit"] = bool(mapped_pages)
+    d["pages"] = mapped_pages
 
     # 顶层基础字段别名归一化
     if d.get("title_raw") is None and d.get("title") is not None:
@@ -369,6 +414,21 @@ def _normalize_chunk_doc(doc: dict[str, Any], source_pages: list[int], chunk_met
     d["line_items"] = [_normalize_line_item(x, source_pages) for x in (d.get("line_items") or []) if isinstance(x, dict)]
     d["containers"] = [_normalize_container(c, source_pages) for c in (d.get("containers") or []) if isinstance(c, dict)]
 
+    # 防止模型同时把相同明细输出在 line_items 和 containers[].items 两处导致 validator/md_renderer 双倍计数
+    c_item_total = sum(len(c.get("items") or []) for c in d["containers"])
+    if d["line_items"] and c_item_total > 0:
+        if d.get("doc_type") == "packing_list":
+            # 装箱单保留顶层 line_items（补齐箱号/封号），清空容器内重复副本
+            c_seal_map = {c.get("container_no"): c.get("seal_no") for c in d["containers"] if c.get("container_no")}
+            for it in d["line_items"]:
+                if it.get("container_no") and not it.get("seal_no") and c_seal_map.get(it["container_no"]):
+                    it["seal_no"] = c_seal_map[it["container_no"]]
+            for c in d["containers"]:
+                c["items"] = []
+        else:
+            # FPD / 海运单等保留 containers[].items，清除顶层重复的 line_items
+            d["line_items"] = []
+
     # 页小计别名归一化（page_totals -> page_subtotals）
     raw_subtotals = d.get("page_subtotals") or d.get("page_totals") or []
     norm_subtotals = []
@@ -410,12 +470,85 @@ def _normalize_chunk_doc(doc: dict[str, Any], source_pages: list[int], chunk_met
         if isinstance(n, dict):
             n["src_page"] = _map_page(n.get("src_page"), source_pages)
 
+    # 若文档未显式提供 pages，尝试从明细/容器/页小计的真实页码推断；单页切片安全回退；多页切片不盲目回填整片以免 R13 假通过
+    if not d["pages"]:
+        inferred: set[int] = set()
+        for it in d["line_items"]:
+            if isinstance(it.get("src_page"), int):
+                inferred.add(it["src_page"])
+        for c in d["containers"]:
+            cp = _map_page(c.get("src_page"), source_pages)
+            if isinstance(cp, int):
+                inferred.add(cp)
+            for it in c.get("items") or []:
+                if isinstance(it.get("src_page"), int):
+                    inferred.add(it["src_page"])
+        for st in d.get("page_subtotals") or []:
+            if isinstance(st.get("page"), int):
+                inferred.add(st["page"])
+        if inferred:
+            d["pages"] = sorted(inferred)
+        elif len(source_pages) == 1:
+            d["pages"] = list(source_pages)
+        else:
+            d.setdefault("extraction_warnings", []).append(
+                f"MISSING_PAGES: model omitted pages/src_pages on multi-page chunk {chunk_meta.get('chunk_id')} ({source_pages}); not auto-filled to preserve R13 integrity."
+            )
+    d.pop("_pages_explicit", None)
+
     d.setdefault("extraction", {
         "method": "ai_builder_prompt",
         "model_tier": chunk_meta.get("recommended_model", "standard"),
         "chunk_ids": [chunk_meta.get("chunk_id")],
     })
     return d
+
+
+def _normalize_chunk_payload(raw_out: Any, cid: str, src_pages: list[int]) -> tuple[dict[str, Any] | None, str | None]:
+    """校验并归一化单切片原始返回，兼容 JSON 字符串、markdown code fence、数组根及 {"item": ...} 包裹。"""
+    val = raw_out
+    if isinstance(val, str):
+        s = val.strip()
+        m = CODE_FENCE_RE.match(s)
+        if m:
+            s = m.group(1).strip()
+        try:
+            val = json.loads(s)
+        except json.JSONDecodeError as exc:
+            return None, f"Chunk {cid} payload is invalid JSON string: {exc}"
+
+    val = _unwrap_ai_builder_items(val)
+
+    if isinstance(val, list):
+        if all(isinstance(x, dict) for x in val):
+            val = {"documents": val, "skipped_pages": [], "chunk_warnings": []}
+        else:
+            return None, f"Chunk {cid} payload is a non-document list."
+
+    if not isinstance(val, dict):
+        return None, f"Chunk {cid} payload must be a JSON object, got {type(val).__name__}."
+
+    docs = val.get("documents")
+    if docs is None:
+        docs_list: list[dict[str, Any]] = []
+    elif isinstance(docs, dict):
+        docs_list = [docs]
+    elif isinstance(docs, list):
+        docs_list = [x for x in docs if isinstance(x, dict)]
+    else:
+        return None, f"Chunk {cid} 'documents' has invalid type {type(docs).__name__}."
+
+    skips = val.get("skipped_pages")
+    skips_list = [x for x in skips if isinstance(x, dict)] if isinstance(skips, list) else []
+
+    warns = val.get("chunk_warnings") or val.get("extraction_warnings")
+    warns_list = list(warns) if isinstance(warns, list) else ([warns] if warns else [])
+
+    return {
+        "documents": docs_list,
+        "skipped_pages": skips_list,
+        "chunk_warnings": warns_list,
+    }, None
 
 
 def stitch_package(manifest: dict[str, Any], chunk_outputs: dict[str, dict[str, Any]]) -> dict[str, Any]:
@@ -430,14 +563,26 @@ def stitch_package(manifest: dict[str, Any], chunk_outputs: dict[str, dict[str, 
     for chunk_meta in manifest.get("chunks") or []:
         cid = chunk_meta["chunk_id"]
         src_pages = list(chunk_meta["source_pages"])
-        out = chunk_outputs.get(cid)
-        if out is None:
+        raw_out = chunk_outputs.get(cid)
+        if raw_out is None:
             package_warnings.append(
                 {
                     "code": "MISSING_CHUNK_OUTPUT",
                     "chunk_id": cid,
                     "pages": src_pages,
                     "message": f"Chunk {cid} output JSON is missing.",
+                }
+            )
+            continue
+
+        out, payload_err = _normalize_chunk_payload(raw_out, cid, src_pages)
+        if payload_err or out is None:
+            package_warnings.append(
+                {
+                    "code": "INVALID_CHUNK_OUTPUT",
+                    "chunk_id": cid,
+                    "pages": src_pages,
+                    "message": payload_err or f"Chunk {cid} payload is invalid.",
                 }
             )
             continue

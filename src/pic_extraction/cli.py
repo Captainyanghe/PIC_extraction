@@ -13,7 +13,7 @@ from typing import Any
 
 from . import __version__
 from .md_renderer import render_markdown
-from .probe import probe_pdf
+from .probe import compute_sha256, probe_pdf
 from .slicer import plan_chunks, prepare_pdf
 from .stitcher import stitch_package
 from .validator import validate_package
@@ -74,10 +74,10 @@ def cmd_prepare_inbox(args: argparse.Namespace) -> int:
         return 0
 
     for pdf_path in pdfs:
-        rel = pdf_path.relative_to(inbox)
-        job_id = rel.parent.name if rel.parent != Path(".") else None
         try:
-            tmp_job = job_id or f"{''.join(c if c.isalnum() else '_' for c in pdf_path.stem).strip('_').lower()}"
+            sha8 = compute_sha256(pdf_path)[:8]
+            safe_stem = "".join(c if c.isalnum() else "_" for c in pdf_path.stem).strip("_").lower() or "pdf"
+            tmp_job = f"{safe_stem}_{sha8}"
             out_dir = staging / tmp_job
             manifest = prepare_pdf(pdf_path, out_dir, job_id=tmp_job)
             print(f"[OK] {pdf_path.name} -> staging/{manifest['job_id']} ({len(manifest['chunks'])} chunks)")
@@ -87,15 +87,22 @@ def cmd_prepare_inbox(args: argparse.Namespace) -> int:
         except Exception as exc:
             dead.mkdir(parents=True, exist_ok=True)
             shutil.move(str(pdf_path), str(dead / pdf_path.name))
+            safe_stem = "".join(c if c.isalnum() else "_" for c in pdf_path.stem).strip("_").lower() or "pdf"
+            failed_job = f"{safe_stem}_failed"
             failed_meta = {
+                "jobId": failed_job,
+                "stem": pdf_path.stem,
                 "sourceFileName": pdf_path.name,
                 "status": "Failed",
+                "qaStatus": "fail",
                 "stage": "prepare",
+                "files": [],
                 "error": f"{type(exc).__name__}: {exc}",
                 "traceback": traceback.format_exc()[-1500:],
                 "parserVersion": f"pic-v{__version__}",
                 "processedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             }
+            _write_json(outbox / failed_job / "_meta.json", failed_meta)
             _write_json(outbox / "_failed" / f"{pdf_path.stem}.json", failed_meta)
             print(f"[FAIL] {pdf_path.name}: {exc}", file=sys.stderr)
     return 0
@@ -120,16 +127,17 @@ def finalize_single(manifest_path: Path, extracted_dir: Path, out_dir: Path) -> 
     _write_json(out_dir / f"{stem}.json", pkg)
     _write_json(out_dir / f"{stem}.qa.json", qa)
 
+    final_status = "QA_Failed" if qa["qa_status"] == "fail" else "Succeeded"
     meta = {
         "jobId": manifest["job_id"],
         "stem": stem,
         "sourceFileName": manifest["source_file"],
-        "status": "Succeeded",
+        "status": final_status,
         "qaStatus": qa["qa_status"],
         "documentCount": len(pkg["documents"]),
         "skippedPages": [s["page"] for s in pkg["skipped_pages"]],
         "files": [f"{stem}.md", f"{stem}.json", f"{stem}.qa.json"],
-        "error": None,
+        "error": "QA validation failed; see qa.json for details." if final_status == "QA_Failed" else None,
         "parserVersion": f"pic-v{__version__}",
         "processedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
@@ -161,24 +169,55 @@ def cmd_finalize_extracted(args: argparse.Namespace) -> int:
         job_id = job_dir.name
         manifest_path = staging / job_id / "manifest.json"
         if not manifest_path.exists():
-            print(f"[WARN] Missing manifest for {job_id}: {manifest_path}", file=sys.stderr)
+            failed_meta = {
+                "jobId": job_id,
+                "stem": job_id,
+                "sourceFileName": None,
+                "status": "Failed",
+                "qaStatus": "fail",
+                "stage": "finalize",
+                "files": [],
+                "error": f"Missing manifest for {job_id}: {manifest_path}",
+                "parserVersion": f"pic-v{__version__}",
+                "processedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            }
+            _write_json(outbox / job_id / "_meta.json", failed_meta)
+            _write_json(outbox / "_failed" / f"{job_id}.json", failed_meta)
+            if args.cleanup:
+                rf.unlink(missing_ok=True)
+            print(f"[FAIL] Missing manifest for {job_id}: {manifest_path}", file=sys.stderr)
             continue
         try:
             meta = finalize_single(manifest_path, job_dir, outbox / job_id)
-            print(f"[OK] Finalized job {job_id} -> outbox/{job_id} (qa={meta['qaStatus']})")
+            print(f"[OK] Finalized job {job_id} -> outbox/{job_id} (status={meta['status']}, qa={meta['qaStatus']})")
             if args.cleanup:
                 shutil.rmtree(staging / job_id, ignore_errors=True)
                 shutil.rmtree(job_dir, ignore_errors=True)
         except Exception as exc:
+            src_name = None
+            stem_name = job_id
+            try:
+                m_raw = json.loads(manifest_path.read_text(encoding="utf-8"))
+                src_name = m_raw.get("source_file")
+                stem_name = m_raw.get("stem") or job_id
+            except Exception:
+                pass
             failed_meta = {
                 "jobId": job_id,
+                "stem": stem_name,
+                "sourceFileName": src_name,
                 "status": "Failed",
+                "qaStatus": "fail",
                 "stage": "finalize",
+                "files": [],
                 "error": f"{type(exc).__name__}: {exc}",
                 "parserVersion": f"pic-v{__version__}",
                 "processedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             }
+            _write_json(outbox / job_id / "_meta.json", failed_meta)
             _write_json(outbox / "_failed" / f"{job_id}.json", failed_meta)
+            if args.cleanup:
+                rf.unlink(missing_ok=True)
             print(f"[FAIL] Finalize {job_id}: {exc}", file=sys.stderr)
     return 0
 
