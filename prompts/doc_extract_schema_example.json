@@ -1,0 +1,131 @@
+{
+  "chunk_id": "c02",
+  "documents": [
+    {
+      "doc_type": "supplier_invoice",
+      "title_raw": "INVOICE",
+      "is_draft": false,
+      "document_no": "INV-0227-26-55",
+      "reference_no": null,
+      "date": "2026-09-02",
+      "date_raw": "SEP 02, 2026",
+      "pages": [4],
+      "page_label_range": "P.1",
+      "currency": "USD",
+      "seller": {
+        "name_en": "BOFORD CREATION LIMITED",
+        "name_zh": "本創有限公司",
+        "address_en": "WORKSHOP 13 5/F BLOCK B VERISTRONG INDUSTRIAL CENTRE, NO.34-36 AU PUI WAN STREET SHATIN NT.",
+        "address_zh": "辦事處：新界沙田坳背湾街34-36號豐盛工業中心B座5樓13室",
+        "factory_name": "Dongguan Benchuang Plastics & Metals Co Ltd.",
+        "factory_address": "No. 66 13th Road Longyan AVE, Longyan Village Humen Dongguan Guangdong. Post code 523920",
+        "contacts": [
+          { "role": "HK Office", "name": null, "tel": "(852)2581-1655", "fax": "(852) 2541-7372", "email": null, "website": null },
+          { "role": "Factory", "name": null, "tel": "(86)769-85557561、2", "fax": "(86)769-85551023", "email": null, "website": null }
+        ]
+      },
+      "buyer": {
+        "name_en": "HELEN OF TROY MACAO LIMITED",
+        "address_en": "AVENIDA XIAN XING HAI NO.105, CENTRO GOLDEN DRAGON, 14 ANDAR H,I,J,K MACAU",
+        "customer_code": null,
+        "contacts": [
+          { "role": "Buyer", "name": null, "tel": "(853)2875-3288", "fax": "(853)2875-3328", "email": null, "website": null }
+        ]
+      },
+      "ship_to": null,
+      "notify_parties": [],
+      "manufacturer": null,
+      "exporter": null,
+      "shipment": {
+        "carrier": null,
+        "vessel": "MSC NELA",
+        "voyage": "FV634N",
+        "bl_no": null,
+        "booking_no": null,
+        "gtn_order_no": null,
+        "sailing_or_etd_date": "2026-09-05",
+        "on_board_date": null,
+        "pol": "YANTIAN",
+        "pod": "LONG BEACH, US",
+        "place_of_receipt": null,
+        "place_of_delivery": null,
+        "total_containers_raw": null,
+        "country_of_origin": "Made in China"
+      },
+      "terms": {
+        "payment": "T/T - 90 DAYS AFTER SHIPMENT",
+        "payment_option_selected": null,
+        "incoterm": "FOB YANTIAN",
+        "freight_terms": null,
+        "salesman": null
+      },
+      "bank_info": {
+        "company_name": null,
+        "bank_name": "BANK OF CHINA (HONG KONG) LTD.",
+        "bank_address": null,
+        "account_name": "BOFORD CREATION LIMITED",
+        "account_no": "012-709-9-205886-9",
+        "account_type": "MULTI C/A S/A",
+        "swift_code": "BKCHHKHHXXX",
+        "raw_lines": [
+          "BANK : BANK OF CHINA (HONG KONG) LTD.",
+          "A/C NAME : BOFORD CREATION LIMITED",
+          "MULTI C/A S/A NO.012-709-9-205886-9",
+          "SWIFT CODE : BKCHHKHHXXX"
+        ]
+      },
+      "radio_selections": null,
+      "containers": [],
+      "line_items": [
+        {
+          "row_seq": 1,
+          "src_page": 4,
+          "po_no": "232001",
+          "po_line": 2,
+          "customer_po_no": null,
+          "item_no": "13206100V1",
+          "description": "OXO GG SUCTION CORNER BASKET",
+          "hs_code": null,
+          "country_of_origin": null,
+          "carton_range": null,
+          "cartons": null,
+          "per_carton_qty": null,
+          "qty": 8634,
+          "qty_unit": "PC",
+          "unit_price": "2.719",
+          "discount_pct": null,
+          "amount": "23475.85",
+          "per_carton_net_weight_kg": null,
+          "per_carton_gross_weight_kg": null,
+          "net_weight_kg": null,
+          "gross_weight_kg": null,
+          "dimensions_raw": null,
+          "measurement_cbm": null,
+          "pallets": null,
+          "container_no": null,
+          "seal_no": null
+        }
+      ],
+      "worksheet_fields": null,
+      "page_subtotals": [],
+      "totals": {
+        "cartons": null,
+        "qty": null,
+        "qty_unit": null,
+        "net_weight_kg": null,
+        "gross_weight_kg": null,
+        "measurement_cbm": null,
+        "amount": "71820.25",
+        "amount_in_words": "UNITED STATES DOLLARS SEVENTY ONE THOUSAND EIGHT HUNDRED TWENTY AND CENTS TWENTY FIVE ONLY.",
+        "currency": "USD",
+        "basis": "printed"
+      },
+      "notes": [
+        { "label": "Country of origin", "value": "Made in China", "src_page": 4 }
+      ],
+      "extraction_warnings": []
+    }
+  ],
+  "skipped_pages": [],
+  "chunk_warnings": []
+}

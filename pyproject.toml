@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pic-extraction"
+version = "2.0.0"
+description = "Lightweight PDF probe, logical slicer, stitcher, Decimal validator, and Markdown renderer for Power Automate AI Builder + GitHub Actions pipeline."
+requires-python = ">=3.10"
+dependencies = [
+    "pdfplumber>=0.11.0",
+    "pypdfium2>=4.30.0",
+    "Pillow>=10.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

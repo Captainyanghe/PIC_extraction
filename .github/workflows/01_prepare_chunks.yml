@@ -1,0 +1,50 @@
+name: 01 Prepare PDF Chunks (Actions #1)
+
+on:
+  push:
+    paths:
+      - "inbox/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pic-prepare-inbox
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "requirements.txt"
+
+      - name: Install lightweight PDF dependencies (no OCR)
+        run: pip install -r requirements.txt
+
+      - name: Probe PDFs and slice into 1-4 page chunks
+        env:
+          PYTHONPATH: src
+        run: |
+          mkdir -p inbox staging outbox dead
+          python -m pic_extraction.cli prepare-inbox --inbox inbox --staging staging --outbox outbox --dead dead
+
+      - name: Commit staging chunks and cleanup inbox
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A inbox staging outbox dead
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "actions(prepare): slice inbox PDFs to staging $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          git push
