@@ -1,0 +1,331 @@
+{
+  "schema_version": "2.0",
+  "parser_version": "pic-v2.0.0",
+  "job_id": "boford_1_fde324de",
+  "source_file": "Boford 1.pdf",
+  "stem": "Boford 1",
+  "sha256": "fde324dea36446d4b4df8086e09508bdc2581dea0a1d09610b648975b36b0700",
+  "total_pages": 9,
+  "prepared_at": "2026-12-25T11:59:45Z",
+  "skipped_pages": [
+    {
+      "page": 8,
+      "reason": "blank_template",
+      "detected_as": "factory_pack_declaration"
+    }
+  ],
+  "chunks": [
+    {
+      "chunk_id": "c01",
+      "file": "chunks/c01.pdf",
+      "source_pages": [
+        1,
+        2,
+        3
+      ],
+      "page_hint": "sea_waybill",
+      "recommended_model": "standard",
+      "downsampled": false,
+      "native_hint_text": "[Page 1]\nMEDITERRANEAN SHIPPING COMPANY S.A. SEA WAYBILL No. MEDUAAR29572\nDRAFT \"Port-To-Port\" or \"Combined\nTransport\"(see Clause 1)\n12-14, chemin Rieu, 1208 GENEVA, Switzerland\nNO.& SEQUENCE OF SEA WAYBILLS NO. OF RIDER PAGES\nwebsite: www.msc.com 2 Two\nSHIPPER: CARRIER'S AGENTS ENDORSEMENTS: (Include Agent(s) at POD)\nBOFORD CREATION LIMITED SHIPPER'S LOAD, STOW AND COUNT SHIPMENT METHOD: FCLFCL\nWORKSHOP 13 5/F, BLOCK B VERISTRONG\nINDUSTRIAL CENTRE NO.34-36 Lloyds/IMO Number: 9839296\nAU PUI WAN STREET SHATIN\nNEW TERRITORIES HONG KONG\nCONSIGNEE:\nOXO INTERNATIONAL LTD\n201 E. MAIN ST. SUITE 300, EL PASO,\nTX 79901\nCarrier has no liability or responsibility whatsoever for thermal loss or damage to the goods by reason of natural variations in atmospheric\ntemperatures during the winter period, and / or caused by inadequate packing of the Goods for carriage in dry-van containers, and / or\ninherent vice of the Goods, in such temperatures.\nNOTIFY PARTIES : (No responsibility shall attach to Carrier or to his Agent for failure to notify - see Clause 20) This carriage is subject to the MSC Sea Waybill or Bill of Lading Terms and Conditions found at the back of this documen,t as well as\nEXPEDITORS INTERNATIONAL OF WASHINGTON, INC. to the MSC Agency Terms and Conditions available at www.msc.com/en/carrier-terms which are incorporated by reference\n6005 FREEPORT AVENUE, SUITE 102 Phone:901-362-9771 PORT OF DISCHARGE AGENT:\nMEMPHIS, TN 38141 USA MEDITERRANEAN SHIPPING COMPANY (USA)\nINC.4700 W SAM HOUSTON PARKWAY N., SUITE\n250\nHouston, TX 77041\nPhone : +1 713 681 8880\nFax : +1 713 681 9681\nVESSEL AND VOYAGE NO (see Clause 8 & 9) PORT OF LOADING PLACE OF RECEIPT: (Combined Transport ONLY - see Clause 1 & 5.2)\nMSC NELA - FV634N YANTIAN, CHINA XXXXXXXXXXXXXXXX\nBOOKING REF. (or) SHIPPER'S REF. PORT OF DISCHARGE PLACE OF DELIVERY : (Combined Transport ONLY - see Clause 1 & 5.2)\n181AY0266689142A1 XXXXXXXXXXXXXXXX LONG BEACH, UNITED STATES Arlington, TN, UNITED STATES - Door\nP A R T I C U L A R S F U R N I S H E D B Y T H E S H I P P E R - N O T C H E C K E D B Y C A R R I E R - C A R R I E R N O T R E S P O N S I B L E (see Clause 14)\nContainer Numbers, Seal Description of Packages and Goods Gross Cargo Measurement\nNumbers and Marks (Continued on attached Bill of Lading Rider pages(s), if applicable) Weight\nSecond Notify Party: OXO INTERNATIONAL LTD\n201 E. MAIN ST. SUITE 300\nEL PASO, TEXAS 79901 UNITED STATES\nContact:OSE RAMIREZ/CLAUDIA MACIAS/\nMONICA THORNTON\nPhone:915-225-8000\nFax:915-225-8003\nPlease see attached RIDER for Container / Cargo Description(s).\n2 x 40' HIGH CUBE\nTotal Items : 3846\nTotal Gross Weight : 12572.500 Kgs.\nTotal Measurement: 132.280 CU. M.\nFreight Collect\nFREIGHT & CHARGES C a r g o s h a l l n o t be delivered unless Freight & Charges are paid(see Clause 16)\nRECEIVED by the Carrier from the Shipper in apparent good order and condition\nunless otherwise stated herein the total number or quantity of containers or other\nFREIGHT & CHARGES BASIS RATE PREPAID C\n\n[Page 2]\nMEDITERRANEAN SHIPPING COMPANY S.A. SEA WAYBILL No. MEDUAAR29572\n12-14, chemin Rieu, 1208 GENEVA, Switzerland RIDER PAGE\nwebsite: www.msc.com Page 1 of 2\nC O N T I N U A T I O N P A R T I C U L A R S F U R N I S H E D B Y T H E S H I P P E R - N O T C H E C K E D B Y C A R R I E R - C A R R I E R N O T R E S P O N S I B L E (see Clause 14)\nContainer Numbers, Seal Description of Packages and Goods Gross Cargo Measurement\nNumbers and Marks (Continued on attached Bill of Lading Rider pages(s), if applicable) Weight\nTXGU7190507 494 Carton(s) 4,258.280kgs. 41.070cu. m.\n40' HIGH CUBE OXO SW SUCTION FOGLESS MIRROR\nH.S.Code: 3924900000\nSeal Number:\nFJ28938968\nMarks and Numbers:\nSKU:23134000N4\nOXO SW SUCTION FOGLESS\nMIRROR\nDIMENSIONS: 19.75*15.5*16.6 IN\nLOT#: 83407232001\nSIZE: NA\nCOLOR: NA\nWEIGHT: 18.5 LBS\nPO#: 232001\nQTY: 18 PCS / CTN\n20719812083401\nMASTER\nMADE IN CHINA\nMarks and Numbers: 252 Carton(s) 1,585.080kgs. 11.960cu. m.\nSKU:23227000N1 OXO SW SUCTION HOOK\nDESCRIPTION: OXO SW H.S.Code: 3924900000\nSUCTION\nHOOK\nDIMENSIONS: 17.2 x 10.9 x\n15.4 IN\nLOT#: 4458232001\nSIZE: NA\nCOLOR: NA\nWEIGHT: 14.5 LBS\nPO#: 232001\nQTY: 36 PCS / CTN\n20840097744586\nMASTER\nMADE IN CHINA\nMarks and Numbers: 212 Carton(s) 1,318.640kgs. 13.060cu. m.\nSKU:23166700N3 OXO SW STRONGHOLD SUCTION SOAP DISH\nDESCRIPTION: OXO SW H.S.Code: 3924900000\nSUCTION\nSOAP DISH\nDIMENSIONS: 18.5 x 13 x 15.5\nIN\nLOT#: 13789232001\nSIZE: NA\nCOLOR: NA\nWEIGHT: 13.7 LBS\nPO#: 232001\nQTY: 24 PCS / CTN\n20719812613783\nMASTER\nMADE IN CHINA\nFFAU2505695 2888 Carton(s) 5,410.500kgs. 66.190cu. m.\n40' HIGH CUBE OXO GG SUCTION CORNER BASKET\nH.S.Code: 3924900000\nSeal Number: OXO SW SUCTION FOGLESS MIRROR\nSIGNED on behalf of the Carrier MSC Mediterranean Shipping Company S.A.\nPLACE AND DATE OF ISSUE SHIPPED ON BOARD DATE by As Agent\nShenzhen\nXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX\nSea Waybill Standard Edition - 01/2017\n\n[Page 3]\nMEDITERRANEAN SHIPPING COMPANY S.A. SEA WAYBILL No. MEDUAAR29572\n12-14, chemin Rieu, 1208 GENEVA, Switzerland RIDER PAGE\nwebsite: www.msc.com Page 2 of 2\nC O N T I N U A T I O N P A R T I C U L A R S F U R N I S H E D B Y T H E S H I P P E R - N O T C H E C K E D B Y C A R R I E R - C A R R I E R N O T R E S P O N S I B L E (see Clause 14)\nContainer Numbers, Seal Description of Packages and Goods Gross Cargo Measurement\nNumbers and Marks (Continued on attached Bill of Lading Rider pages(s), if applicable) Weight\nFJ28940219 H.S.Code: 3924900000\nMarks and Numbers:\nSKU:13206100V1\nDESCRIPTION: OXO GG\nSUCTION\nCORNER BASKET\nDIMENSIONS: 13.1 x 11.5 x 9 IN\nLOT#: 82167232001\nSIZE: NA\nCOLOR: NA\nWEIGHT: 3.9 LBS\nPO#: 232001\nQTY: 3 PCS / CTN\n20719812682161\nMASTER\nMADE IN CHINA\nSKU:23134000N4\nOXO SW SUCTION FOGLESS\nMIRROR\nDIMENSIONS: 19.75*15.5*16.6 IN\nLOT#: 83407232001\nSIZE: NA\nCOLOR: NA\nWEIGHT: 18.5 LBS\nPO#: 232001\nQTY: 18 PCS / CTN\n20719812083401\nMASTER\nMADE IN CHINA\nTotal : 12,572.500 kgs. 132.280cu. m.\nSIGNED on behalf of the Carrier MSC Mediterranean Shipping Company S.A.\nPLACE AND DATE OF ISSUE SHIPPED ON BOARD DATE by As Agent\nShenzhen\nXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX\nSea Waybill Standard Edition - 01/2017",
+      "constructions": [
+        "native_vector",
+        "native_vector",
+        "native_vector"
+      ]
+    },
+    {
+      "chunk_id": "c02",
+      "file": "chunks/c02.pdf",
+      "source_pages": [
+        4,
+        5,
+        6
+      ],
+      "page_hint": "unknown",
+      "recommended_model": "premium",
+      "downsampled": false,
+      "native_hint_text": null,
+      "constructions": [
+        "mrc_layered_scan",
+        "mrc_layered_scan",
+        "mrc_layered_scan"
+      ]
+    },
+    {
+      "chunk_id": "c03",
+      "file": "chunks/c03.pdf",
+      "source_pages": [
+        7
+      ],
+      "page_hint": "factory_pack_declaration",
+      "recommended_model": "standard",
+      "downsampled": false,
+      "native_hint_text": "[Page 7]\nFactory Pack Declaration\nand\nImporter Security Filing\nAll fields (Grey Cells) are required and must be filled out completely\n**Please enter Max # of Cntrs per BL** (based on the SOP)\nImporter of Record #: Consignee #:\nBuyer Information Ship-to Party Information\nBusiness Name: OXO INTERNATIONAL LTD Business Name: OXO INTERNATIONAL LTD\nAddress: 201 E. Main St. Suite 300, El Paso, TX 79901 Address: 201 E. Main St. Suite 300, El Paso, TX 79901\nBusiness Contact Person Name: Business Contact Person Name:\nBusiness Contact Person Phone #: Business Contact Person Phone #:\nCity: State: City: State:\nZip Code: Country: Zip Code: Country:\nBooking and Bill of Lading Information (AMS : Master Bill of Lading or House Billing of Lading)\nMaster Bill of Lading #: SCAC (if Master Bill of Lading):\nHouse Bill of Lading #: SCAC (if House Bill of Lading):\nTotal # of Cntrs in this shipment: 3846 CTNS\nGTN Shipping Order#: 202654930290\nCarrier: MSC\nCarrier Booking #: 181AY0266689143A1 & 181AY0266689142A1 Country of Origin: CHINA\nVessel: MSC NELA Voyage: FV634N\nPort of Loading: YANTIAN Port of Delivery: ARLINGTON, TN (SHELBY)\nSeller Information Manufacturer Information\nBusiness Name: BOFORD CREATION LIMITED Business Name: Dongguan Benchuang Plastics & Metals Co.,Ltd\nAddress: Workshop 13 5/F, Block B Veristrong Industrial Centre, Address: No.66 13th Longyan Load Longyan AVE Humen Town\nNo.34-36 AU PUI WAN Street Shatin New Territories Dongguan Guangdong\nHONGKONG\nBusiness Contact Person Name: Business Contact Person Name: Yoyo Zhang\nBusiness Contact Person Phone #: Business Contact Person Phone #: +86 0769-85557571\nBusiness TAX ID (AEO/USCI/USCC/OC): Business TAX ID (AEO/USCI/USCC/OC):\nCity: State: City: State:\nZip Code: Country: Zip Code: Country: China\nShipper = Seller Shipper = Manufacturer\nStuffing Location Information same as Manufacturer Address: Yes No\n* If not, please fill up the below\nAddress:\nContainer Information\n(insert additional rows as needed or attached Factory Pack Declaration or CI/PL if available)\n1 Container #: FFAU2505695 Seal #: FJ28940219\nContainer Size: 1*40HQ Container Return Date: 9/2/2026\nSeq PO# PO Line Number# Item# (Product Code) Commodity 6-digit HTS Ctns PCS CBM KGS # of Pallets\n(When Applicable)\n1232001 2 13206100V1 392490 2878 8634 65.36 5324.3\n2232001 3 23134000N4 392490 10 180 0.83 86.2\n3\n4\n5\n6\n7\nTotal: 2888 8814 66.19 5410.50\n2 Container #: TXGU7190507 Seal #: FJ28938968\nContainer Size: 1*40HQ Container Return Date: 9/2/2026\nSeq PO# PO Line Number# Item# (Product Code) Commodity 6-digit HTS Ctns PCS CBM KGS # of Pallets\n(When Applicable)\n1232001 3 23134000N4 392490 494 8892 41.07 4258.28\n2232001 4 23227000N1 392490 252 9072 11.96 1585.08\n3232001 5 23166700N3 392490 212 5088 13.06 1318.64\n4\n5\n6\n7\n8\nTotal: 958 23052 66.09 7162\n3 Container #: Seal #:\nContainer Size: Container Return Date:\nSeq PO# PO Line Number# Item# (Product Code) Commodity 6-digit HTS Ctns PCS CBM KGS # of Pallets\n(When Applicable)\n1\n2\n3\n4\n5\n6\n7\nTotal: 0 0 0 0\n4 Container #",
+      "constructions": [
+        "native_with_controls"
+      ]
+    },
+    {
+      "chunk_id": "c04",
+      "file": "chunks/c04.pdf",
+      "source_pages": [
+        9
+      ],
+      "page_hint": "ht_invoice",
+      "recommended_model": "standard",
+      "downsampled": false,
+      "native_hint_text": "[Page 9]\nINVOICE\nBILL TO: SHIP TO:\nOXO INTERNATIONAL OXO INTERNATIONAL INTERNAL\nOXO INTERNATIONAL, 201 E MAIN ST SUITE 300, OXO ARLINGTON (HMO TO OXT), 225 HICKORY WITHE RD\nEL PASO TX, 79901 ARLINGTON, TN 30082\nUnited States United States\nTERMS OF SALE SHIPPING METHOD CURRENCY CUSTOMER INFORMATION\n60 DAYS EOM FOB USD OXO INTERNATIONAL INTERNAL\nSHIP VIA INVOICE DATE SHIP DATE FREIGHT TERMS BILL OF LADING #\nOCEAN 09-SEP-26 09-SEP-26 Paid MEDUAAR29572\nSHIPPER VESSEL NAME\nMSCU- MSC TRANSPORT FV634N MSC NELA\nSPECIAL INSTRUCTIONS\nINVO ICE P. O. CUST OMER QTY CTN PRODUCT NO. DESCRIPTION COUN TRY TAR IFF UN IT AMOUNT\nNO. NO. P.O. NO. OF ORIGIN CODE PRICE\n93026 SO 2445 815 13206100V1 OXO GG SUCTION CORNER   China 3924.90.5650 3.69784 9,041.22\nBASKET\n324904\n93026 SO 6189 2063 13206100V1 OXO GG SUCTION CORNER   China 3924.90.5650 3.69784 22,885.93\nBASKET\n324904\n93026 SO 180 10 23134000N4 OXO SW SUCTION FOGLESS   China 3924.90.5650 4.15072 747.13\nMIRROR\n324904\n93026 SO 9072 252 23227000N1 OXO SW SUCTION HOOK   China 3924.90.5650 1.89992 17,236.07\n324905\n93026 SO 8892 494 23134000N4 OXO SW SUCTION FOGLESS   China 3924.90.5650 4.15072 36,908.20\nMIRROR\n324905\n93026 SO 5088 212 23166700N3 OXO SW SUCTION SOAP   China 3924.90.5650 2.13384 10,856.98\nDISH\n324905\nPAGE: 1 This is a computer generated document and does not require a signature TOTAL 97,675.53",
+      "constructions": [
+        "native_vector"
+      ]
+    }
+  ],
+  "page_probes": [
+    {
+      "page_no": 1,
+      "width_pt": 595.0,
+      "height_pt": 841.0,
+      "rotation": 0,
+      "construction": "native_vector",
+      "requires_vision": false,
+      "doc_hint": "sea_waybill",
+      "recommended_model": "standard",
+      "clean_char_count": 4639,
+      "barcode_char_count": 620,
+      "image_count": 2,
+      "mask_image_count": 0,
+      "curve_count": 0,
+      "rect_count": 3,
+      "line_count": 30,
+      "effective_dpi": 0.0,
+      "needs_downsample": false,
+      "page_of_total": null,
+      "is_blank_template": false,
+      "blank_reason": null,
+      "native_hint_text": "MEDITERRANEAN SHIPPING COMPANY S.A. SEA WAYBILL No. MEDUAAR29572\nDRAFT \"Port-To-Port\" or \"Combined\nTransport\"(see Clause 1)\n12-14, chemin Rieu, 1208 GENEVA, Switzerland\nNO.& SEQUENCE OF SEA WAYBILLS NO. OF RIDER PAGES\nwebsite: www.msc.com 2 Two\nSHIPPER: CARRIER'S AGENTS ENDORSEMENTS: (Include Agent(s) at POD)\nBOFORD CREATION LIMITED SHIPPER'S LOAD, STOW AND COUNT SHIPMENT METHOD: FCLFCL\nWORKSHOP 13 5/F, BLOCK B VERISTRONG\nINDUSTRIAL CENTRE NO.34-36 Lloyds/IMO Number: 9839296\nAU PUI WAN STREET SHATIN\nNEW TERRITORIES HONG KONG\nCONSIGNEE:\nOXO INTERNATIONAL LTD\n201 E. MAIN ST. SUITE 300, EL PASO,\nTX 79901\nCarrier has no liability or responsibility whatsoever for thermal loss or damage to the goods by reason of natural variations in atmospheric\ntemperatures during the winter period, and / or caused by inadequate packing of the Goods for carriage in dry-van containers, and / or\ninherent vice of the Goods, in such temperatures.\nNOTIFY PARTIES : (No responsibility shall attach to Carrier or to his Agent for failure to notify - see Clause 20) This carriage is subject to the MSC Sea Waybill or Bill of Lading Terms and Conditions found at the back of this documen,t as well as\nEXPEDITORS INTERNATIONAL OF WASHINGTON, INC. to the MSC Agency Terms and Conditions available at www.msc.com/en/carrier-terms which are incorporated by reference\n6005 FREEPORT AVENUE, SUITE 102 Phone:901-362-9771 PORT OF DISCHARGE AGENT:\nMEMPHIS, TN 38141 USA MEDITERRANEAN SHIPPING COMPANY (USA)\nINC.4700 W SAM HOUSTON PARKWAY N., SUITE\n250\nHouston, TX 77041\nPhone : +1 713 681 8880\nFax : +1 713 681 9681\nVESSEL AND VOYAGE NO (see Clause 8 & 9) PORT OF LOADING PLACE OF RECEIPT: (Combined Transport ONLY - see Clause 1 & 5.2)\nMSC NELA - FV634N YANTIAN, CHINA XXXXXXXXXXXXXXXX\nBOOKING REF. (or) SHIPPER'S REF. PORT OF DISCHARGE PLACE OF DELIVERY : (Combined Transport ONLY - see Clause 1 & 5.2)\n181AY0266689142A1 XXXXXXXXXXXXXXXX LONG BEACH, UNITED STATES Arlington, TN, UNITED STATES - Door\nP A R T I C U L A R S F U R N I S H E D B Y T H E S H I P P E R - N O T C H E C K E D B Y C A R R I E R - C A R R I E R N O T R E S P O N S I B L E (see Clause 14)\nContainer Numbers, Seal Description of Packages and Goods Gross Cargo Measurement\nNumbers and Marks (Continued on attached Bill of Lading Rider pages(s), if applicable) Weight\nSecond Notify Party: OXO INTERNATIONAL LTD\n201 E. MAIN ST. SUITE 300\nEL PASO, TEXAS 79901 UNITED STATES\nContact:OSE RAMIREZ/CLAUDIA MACIAS/\nMONICA THORNTON\nPhone:915-225-8000\nFax:915-225-8003\nPlease see attached RIDER for Container / Cargo Description(s).\n2 x 40' HIGH CUBE\nTotal Items : 3846\nTotal Gross Weight : 12572.500 Kgs.\nTotal Measurement: 132.280 CU. M.\nFreight Collect\nFREIGHT & CHARGES C a r g o s h a l l n o t be delivered unless Freight & Charges are paid(see Clause 16)\nRECEIVED by the Carrier from the Shipper in apparent good order and condition\nunless otherwise stated herein the total number or quantity of containers or other\nFREIGHT & CHARGES BASIS RATE PREPAID C",
+      "sample_lines": [
+        "MEDITERRANEAN SHIPPING COMPANY S.A. SEA WAYBILL No. MEDUAAR29572",
+        "DRAFT \"Port-To-Port\" or \"Combined",
+        "Transport\"(see Clause 1)"
+      ]
+    },
+    {
+      "page_no": 2,
+      "width_pt": 595.0,
+      "height_pt": 841.0,
+      "rotation": 0,
+      "construction": "native_vector",
+      "requires_vision": false,
+      "doc_hint": "sea_waybill",
+      "recommended_model": "standard",
+      "clean_char_count": 1871,
+      "barcode_char_count": 0,
+      "image_count": 2,
+      "mask_image_count": 0,
+      "curve_count": 0,
+      "rect_count": 3,
+      "line_count": 11,
+      "effective_dpi": 0.0,
+      "needs_downsample": false,
+      "page_of_total": [
+        1,
+        2
+      ],
+      "is_blank_template": false,
+      "blank_reason": null,
+      "native_hint_text": "MEDITERRANEAN SHIPPING COMPANY S.A. SEA WAYBILL No. MEDUAAR29572\n12-14, chemin Rieu, 1208 GENEVA, Switzerland RIDER PAGE\nwebsite: www.msc.com Page 1 of 2\nC O N T I N U A T I O N P A R T I C U L A R S F U R N I S H E D B Y T H E S H I P P E R - N O T C H E C K E D B Y C A R R I E R - C A R R I E R N O T R E S P O N S I B L E (see Clause 14)\nContainer Numbers, Seal Description of Packages and Goods Gross Cargo Measurement\nNumbers and Marks (Continued on attached Bill of Lading Rider pages(s), if applicable) Weight\nTXGU7190507 494 Carton(s) 4,258.280kgs. 41.070cu. m.\n40' HIGH CUBE OXO SW SUCTION FOGLESS MIRROR\nH.S.Code: 3924900000\nSeal Number:\nFJ28938968\nMarks and Numbers:\nSKU:23134000N4\nOXO SW SUCTION FOGLESS\nMIRROR\nDIMENSIONS: 19.75*15.5*16.6 IN\nLOT#: 83407232001\nSIZE: NA\nCOLOR: NA\nWEIGHT: 18.5 LBS\nPO#: 232001\nQTY: 18 PCS / CTN\n20719812083401\nMASTER\nMADE IN CHINA\nMarks and Numbers: 252 Carton(s) 1,585.080kgs. 11.960cu. m.\nSKU:23227000N1 OXO SW SUCTION HOOK\nDESCRIPTION: OXO SW H.S.Code: 3924900000\nSUCTION\nHOOK\nDIMENSIONS: 17.2 x 10.9 x\n15.4 IN\nLOT#: 4458232001\nSIZE: NA\nCOLOR: NA\nWEIGHT: 14.5 LBS\nPO#: 232001\nQTY: 36 PCS / CTN\n20840097744586\nMASTER\nMADE IN CHINA\nMarks and Numbers: 212 Carton(s) 1,318.640kgs. 13.060cu. m.\nSKU:23166700N3 OXO SW STRONGHOLD SUCTION SOAP DISH\nDESCRIPTION: OXO SW H.S.Code: 3924900000\nSUCTION\nSOAP DISH\nDIMENSIONS: 18.5 x 13 x 15.5\nIN\nLOT#: 13789232001\nSIZE: NA\nCOLOR: NA\nWEIGHT: 13.7 LBS\nPO#: 232001\nQTY: 24 PCS / CTN\n20719812613783\nMASTER\nMADE IN CHINA\nFFAU2505695 2888 Carton(s) 5,410.500kgs. 66.190cu. m.\n40' HIGH CUBE OXO GG SUCTION CORNER BASKET\nH.S.Code: 3924900000\nSeal Number: OXO SW SUCTION FOGLESS MIRROR\nSIGNED on behalf of the Carrier MSC Mediterranean Shipping Company S.A.\nPLACE AND DATE OF ISSUE SHIPPED ON BOARD DATE by As Agent\nShenzhen\nXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX\nSea Waybill Standard Edition - 01/2017",
+      "sample_lines": [
+        "MEDITERRANEAN SHIPPING COMPANY S.A. SEA WAYBILL No. MEDUAAR29572",
+        "12-14, chemin Rieu, 1208 GENEVA, Switzerland RIDER PAGE",
+        "website: www.msc.com Page 1 of 2"
+      ]
+    },
+    {
+      "page_no": 3,
+      "width_pt": 595.0,
+      "height_pt": 841.0,
+      "rotation": 0,
+      "construction": "native_vector",
+      "requires_vision": false,
+      "doc_hint": "sea_waybill",
+      "recommended_model": "standard",
+      "clean_char_count": 1220,
+      "barcode_char_count": 0,
+      "image_count": 2,
+      "mask_image_count": 0,
+      "curve_count": 0,
+      "rect_count": 3,
+      "line_count": 13,
+      "effective_dpi": 0.0,
+      "needs_downsample": false,
+      "page_of_total": [
+        2,
+        2
+      ],
+      "is_blank_template": false,
+      "blank_reason": null,
+      "native_hint_text": "MEDITERRANEAN SHIPPING COMPANY S.A. SEA WAYBILL No. MEDUAAR29572\n12-14, chemin Rieu, 1208 GENEVA, Switzerland RIDER PAGE\nwebsite: www.msc.com Page 2 of 2\nC O N T I N U A T I O N P A R T I C U L A R S F U R N I S H E D B Y T H E S H I P P E R - N O T C H E C K E D B Y C A R R I E R - C A R R I E R N O T R E S P O N S I B L E (see Clause 14)\nContainer Numbers, Seal Description of Packages and Goods Gross Cargo Measurement\nNumbers and Marks (Continued on attached Bill of Lading Rider pages(s), if applicable) Weight\nFJ28940219 H.S.Code: 3924900000\nMarks and Numbers:\nSKU:13206100V1\nDESCRIPTION: OXO GG\nSUCTION\nCORNER BASKET\nDIMENSIONS: 13.1 x 11.5 x 9 IN\nLOT#: 82167232001\nSIZE: NA\nCOLOR: NA\nWEIGHT: 3.9 LBS\nPO#: 232001\nQTY: 3 PCS / CTN\n20719812682161\nMASTER\nMADE IN CHINA\nSKU:23134000N4\nOXO SW SUCTION FOGLESS\nMIRROR\nDIMENSIONS: 19.75*15.5*16.6 IN\nLOT#: 83407232001\nSIZE: NA\nCOLOR: NA\nWEIGHT: 18.5 LBS\nPO#: 232001\nQTY: 18 PCS / CTN\n20719812083401\nMASTER\nMADE IN CHINA\nTotal : 12,572.500 kgs. 132.280cu. m.\nSIGNED on behalf of the Carrier MSC Mediterranean Shipping Company S.A.\nPLACE AND DATE OF ISSUE SHIPPED ON BOARD DATE by As Agent\nShenzhen\nXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX\nSea Waybill Standard Edition - 01/2017",
+      "sample_lines": [
+        "MEDITERRANEAN SHIPPING COMPANY S.A. SEA WAYBILL No. MEDUAAR29572",
+        "12-14, chemin Rieu, 1208 GENEVA, Switzerland RIDER PAGE",
+        "website: www.msc.com Page 2 of 2"
+      ]
+    },
+    {
+      "page_no": 4,
+      "width_pt": 595.2,
+      "height_pt": 841.7,
+      "rotation": 0,
+      "construction": "mrc_layered_scan",
+      "requires_vision": true,
+      "doc_hint": "unknown",
+      "recommended_model": "premium",
+      "clean_char_count": 0,
+      "barcode_char_count": 0,
+      "image_count": 4,
+      "mask_image_count": 3,
+      "curve_count": 0,
+      "rect_count": 0,
+      "line_count": 0,
+      "effective_dpi": 300.0,
+      "needs_downsample": false,
+      "page_of_total": null,
+      "is_blank_template": false,
+      "blank_reason": null,
+      "native_hint_text": null,
+      "sample_lines": []
+    },
+    {
+      "page_no": 5,
+      "width_pt": 595.2,
+      "height_pt": 841.7,
+      "rotation": 0,
+      "construction": "mrc_layered_scan",
+      "requires_vision": true,
+      "doc_hint": "unknown",
+      "recommended_model": "premium",
+      "clean_char_count": 0,
+      "barcode_char_count": 0,
+      "image_count": 4,
+      "mask_image_count": 3,
+      "curve_count": 0,
+      "rect_count": 0,
+      "line_count": 0,
+      "effective_dpi": 300.0,
+      "needs_downsample": false,
+      "page_of_total": null,
+      "is_blank_template": false,
+      "blank_reason": null,
+      "native_hint_text": null,
+      "sample_lines": []
+    },
+    {
+      "page_no": 6,
+      "width_pt": 595.2,
+      "height_pt": 841.7,
+      "rotation": 0,
+      "construction": "mrc_layered_scan",
+      "requires_vision": true,
+      "doc_hint": "unknown",
+      "recommended_model": "premium",
+      "clean_char_count": 0,
+      "barcode_char_count": 0,
+      "image_count": 4,
+      "mask_image_count": 3,
+      "curve_count": 0,
+      "rect_count": 0,
+      "line_count": 0,
+      "effective_dpi": 300.0,
+      "needs_downsample": false,
+      "page_of_total": null,
+      "is_blank_template": false,
+      "blank_reason": null,
+      "native_hint_text": null,
+      "sample_lines": []
+    },
+    {
+      "page_no": 7,
+      "width_pt": 612.0,
+      "height_pt": 792.0,
+      "rotation": 0,
+      "construction": "native_with_controls",
+      "requires_vision": true,
+      "doc_hint": "factory_pack_declaration",
+      "recommended_model": "standard",
+      "clean_char_count": 3365,
+      "barcode_char_count": 0,
+      "image_count": 6,
+      "mask_image_count": 0,
+      "curve_count": 0,
+      "rect_count": 465,
+      "line_count": 0,
+      "effective_dpi": 0.0,
+      "needs_downsample": false,
+      "page_of_total": null,
+      "is_blank_template": false,
+      "blank_reason": null,
+      "native_hint_text": "Factory Pack Declaration\nand\nImporter Security Filing\nAll fields (Grey Cells) are required and must be filled out completely\n**Please enter Max # of Cntrs per BL** (based on the SOP)\nImporter of Record #: Consignee #:\nBuyer Information Ship-to Party Information\nBusiness Name: OXO INTERNATIONAL LTD Business Name: OXO INTERNATIONAL LTD\nAddress: 201 E. Main St. Suite 300, El Paso, TX 79901 Address: 201 E. Main St. Suite 300, El Paso, TX 79901\nBusiness Contact Person Name: Business Contact Person Name:\nBusiness Contact Person Phone #: Business Contact Person Phone #:\nCity: State: City: State:\nZip Code: Country: Zip Code: Country:\nBooking and Bill of Lading Information (AMS : Master Bill of Lading or House Billing of Lading)\nMaster Bill of Lading #: SCAC (if Master Bill of Lading):\nHouse Bill of Lading #: SCAC (if House Bill of Lading):\nTotal # of Cntrs in this shipment: 3846 CTNS\nGTN Shipping Order#: 202654930290\nCarrier: MSC\nCarrier Booking #: 181AY0266689143A1 & 181AY0266689142A1 Country of Origin: CHINA\nVessel: MSC NELA Voyage: FV634N\nPort of Loading: YANTIAN Port of Delivery: ARLINGTON, TN (SHELBY)\nSeller Information Manufacturer Information\nBusiness Name: BOFORD CREATION LIMITED Business Name: Dongguan Benchuang Plastics & Metals Co.,Ltd\nAddress: Workshop 13 5/F, Block B Veristrong Industrial Centre, Address: No.66 13th Longyan Load Longyan AVE Humen Town\nNo.34-36 AU PUI WAN Street Shatin New Territories Dongguan Guangdong\nHONGKONG\nBusiness Contact Person Name: Business Contact Person Name: Yoyo Zhang\nBusiness Contact Person Phone #: Business Contact Person Phone #: +86 0769-85557571\nBusiness TAX ID (AEO/USCI/USCC/OC): Business TAX ID (AEO/USCI/USCC/OC):\nCity: State: City: State:\nZip Code: Country: Zip Code: Country: China\nShipper = Seller Shipper = Manufacturer\nStuffing Location Information same as Manufacturer Address: Yes No\n* If not, please fill up the below\nAddress:\nContainer Information\n(insert additional rows as needed or attached Factory Pack Declaration or CI/PL if available)\n1 Container #: FFAU2505695 Seal #: FJ28940219\nContainer Size: 1*40HQ Container Return Date: 9/2/2026\nSeq PO# PO Line Number# Item# (Product Code) Commodity 6-digit HTS Ctns PCS CBM KGS # of Pallets\n(When Applicable)\n1232001 2 13206100V1 392490 2878 8634 65.36 5324.3\n2232001 3 23134000N4 392490 10 180 0.83 86.2\n3\n4\n5\n6\n7\nTotal: 2888 8814 66.19 5410.50\n2 Container #: TXGU7190507 Seal #: FJ28938968\nContainer Size: 1*40HQ Container Return Date: 9/2/2026\nSeq PO# PO Line Number# Item# (Product Code) Commodity 6-digit HTS Ctns PCS CBM KGS # of Pallets\n(When Applicable)\n1232001 3 23134000N4 392490 494 8892 41.07 4258.28\n2232001 4 23227000N1 392490 252 9072 11.96 1585.08\n3232001 5 23166700N3 392490 212 5088 13.06 1318.64\n4\n5\n6\n7\n8\nTotal: 958 23052 66.09 7162\n3 Container #: Seal #:\nContainer Size: Container Return Date:\nSeq PO# PO Line Number# Item# (Product Code) Commodity 6-digit HTS Ctns PCS CBM KGS # of Pallets\n(When Applicable)\n1\n2\n3\n4\n5\n6\n7\nTotal: 0 0 0 0\n4 Container #",
+      "sample_lines": [
+        "Factory Pack Declaration",
+        "and",
+        "Importer Security Filing"
+      ]
+    },
+    {
+      "page_no": 8,
+      "width_pt": 612.0,
+      "height_pt": 792.0,
+      "rotation": 0,
+      "construction": "blank_template",
+      "requires_vision": false,
+      "doc_hint": "factory_pack_declaration",
+      "recommended_model": "skip",
+      "clean_char_count": 1704,
+      "barcode_char_count": 0,
+      "image_count": 2,
+      "mask_image_count": 0,
+      "curve_count": 0,
+      "rect_count": 322,
+      "line_count": 0,
+      "effective_dpi": 0.0,
+      "needs_downsample": false,
+      "page_of_total": null,
+      "is_blank_template": true,
+      "blank_reason": "blank_template",
+      "native_hint_text": null,
+      "sample_lines": [
+        "Factory Pack Declaration",
+        "and",
+        "Importer Security Filing"
+      ]
+    },
+    {
+      "page_no": 9,
+      "width_pt": 595.3,
+      "height_pt": 841.9,
+      "rotation": 0,
+      "construction": "native_vector",
+      "requires_vision": false,
+      "doc_hint": "ht_invoice",
+      "recommended_model": "standard",
+      "clean_char_count": 1348,
+      "barcode_char_count": 0,
+      "image_count": 1,
+      "mask_image_count": 0,
+      "curve_count": 0,
+      "rect_count": 37,
+      "line_count": 10,
+      "effective_dpi": 0.0,
+      "needs_downsample": false,
+      "page_of_total": null,
+      "is_blank_template": false,
+      "blank_reason": null,
+      "native_hint_text": "INVOICE\nBILL TO: SHIP TO:\nOXO INTERNATIONAL OXO INTERNATIONAL INTERNAL\nOXO INTERNATIONAL, 201 E MAIN ST SUITE 300, OXO ARLINGTON (HMO TO OXT), 225 HICKORY WITHE RD\nEL PASO TX, 79901 ARLINGTON, TN 30082\nUnited States United States\nTERMS OF SALE SHIPPING METHOD CURRENCY CUSTOMER INFORMATION\n60 DAYS EOM FOB USD OXO INTERNATIONAL INTERNAL\nSHIP VIA INVOICE DATE SHIP DATE FREIGHT TERMS BILL OF LADING #\nOCEAN 09-SEP-26 09-SEP-26 Paid MEDUAAR29572\nSHIPPER VESSEL NAME\nMSCU- MSC TRANSPORT FV634N MSC NELA\nSPECIAL INSTRUCTIONS\nINVO ICE P. O. CUST OMER QTY CTN PRODUCT NO. DESCRIPTION COUN TRY TAR IFF UN IT AMOUNT\nNO. NO. P.O. NO. OF ORIGIN CODE PRICE\n93026 SO 2445 815 13206100V1 OXO GG SUCTION CORNER   China 3924.90.5650 3.69784 9,041.22\nBASKET\n324904\n93026 SO 6189 2063 13206100V1 OXO GG SUCTION CORNER   China 3924.90.5650 3.69784 22,885.93\nBASKET\n324904\n93026 SO 180 10 23134000N4 OXO SW SUCTION FOGLESS   China 3924.90.5650 4.15072 747.13\nMIRROR\n324904\n93026 SO 9072 252 23227000N1 OXO SW SUCTION HOOK   China 3924.90.5650 1.89992 17,236.07\n324905\n93026 SO 8892 494 23134000N4 OXO SW SUCTION FOGLESS   China 3924.90.5650 4.15072 36,908.20\nMIRROR\n324905\n93026 SO 5088 212 23166700N3 OXO SW SUCTION SOAP   China 3924.90.5650 2.13384 10,856.98\nDISH\n324905\nPAGE: 1 This is a computer generated document and does not require a signature TOTAL 97,675.53",
+      "sample_lines": [
+        "INVOICE",
+        "BILL TO: SHIP TO:",
+        "OXO INTERNATIONAL OXO INTERNATIONAL INTERNAL"
+      ]
+    }
+  ]
+}
