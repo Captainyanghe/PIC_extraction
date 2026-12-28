@@ -1,0 +1,41 @@
+{
+  "source": {
+    "job_id": "boford_1_fde324de",
+    "file": "Boford 1.pdf",
+    "stem": "Boford 1",
+    "sha256": "fde324dea36446d4b4df8086e09508bdc2581dea0a1d09610b648975b36b0700",
+    "pages": 9
+  },
+  "qa_status": "fail",
+  "summary": {
+    "total_checks": 1,
+    "pass": 0,
+    "pass_with_tolerance": 0,
+    "warning": 0,
+    "fail": 1,
+    "warnings_count": 0
+  },
+  "checks": [
+    {
+      "id": "chk-pkg-r13-page-coverage",
+      "rule": "R13",
+      "doc_id": "package",
+      "type": "page_coverage_completeness",
+      "status": "fail",
+      "expected": "1..9",
+      "actual": "1/9 covered (skipped=[8])",
+      "delta": "missing=[1, 2, 3, 4, 5, 6, 7, 9]",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+      ]
+    }
+  ],
+  "warnings": []
+}
