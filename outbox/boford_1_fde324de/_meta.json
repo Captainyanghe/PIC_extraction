@@ -1,0 +1,19 @@
+{
+  "jobId": "boford_1_fde324de",
+  "stem": "Boford 1",
+  "sourceFileName": "Boford 1.pdf",
+  "status": "Succeeded",
+  "qaStatus": "warning",
+  "documentCount": 5,
+  "skippedPages": [
+    8
+  ],
+  "files": [
+    "Boford 1.md",
+    "Boford 1.json",
+    "Boford 1.qa.json"
+  ],
+  "error": null,
+  "parserVersion": "pic-v2.0.0",
+  "processedAt": "2026-12-28T12:37:27Z"
+}

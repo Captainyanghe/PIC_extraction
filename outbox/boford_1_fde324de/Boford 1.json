@@ -1,0 +1,1476 @@
+{
+  "schema_version": "2.0",
+  "parser_version": "pic-v2.0.0",
+  "source": {
+    "job_id": "boford_1_fde324de",
+    "file": "Boford 1.pdf",
+    "stem": "Boford 1",
+    "sha256": "fde324dea36446d4b4df8086e09508bdc2581dea0a1d09610b648975b36b0700",
+    "pages": 9
+  },
+  "documents": [
+    {
+      "doc_type": "sea_waybill",
+      "document_no": "MEDUAAR29572",
+      "src_pages": [
+        1,
+        2,
+        3
+      ],
+      "is_draft": true,
+      "document_status": "DRAFT",
+      "carrier": {
+        "name": "MEDITERRANEAN SHIPPING COMPANY S.A.",
+        "address": "12-14, chemin Rieu, 1208 GENEVA, Switzerland",
+        "website": "www.msc.com",
+        "lloyds_imo_no": "9839296"
+      },
+      "shipper": {
+        "name": "BOFORD CREATION LIMITED",
+        "address": "WORKSHOP 13 5/F, BLOCK B VERISTRONG INDUSTRIAL CENTRE NO.34-36 AU PUI WAN STREET SHATIN NEW TERRITORIES HONG KONG"
+      },
+      "consignee": {
+        "name": "OXO INTERNATIONAL LTD",
+        "address": "201 E. MAIN ST. SUITE 300, EL PASO, TX 79901"
+      },
+      "notify_parties": [
+        {
+          "name": "EXPEDITORS INTERNATIONAL OF WASHINGTON, INC.",
+          "address": "6005 FREEPORT AVENUE, SUITE 102, MEMPHIS, TN 38141 USA",
+          "phone": "901-362-9771",
+          "name_en": "EXPEDITORS INTERNATIONAL OF WASHINGTON, INC.",
+          "name_zh": null,
+          "address_en": "6005 FREEPORT AVENUE, SUITE 102, MEMPHIS, TN 38141 USA",
+          "address_zh": null,
+          "contacts": [
+            {
+              "tel": "901-362-9771"
+            }
+          ]
+        },
+        {
+          "name": "OXO INTERNATIONAL LTD",
+          "address": "201 E. MAIN ST. SUITE 300, EL PASO, TEXAS 79901 UNITED STATES",
+          "contact": "OSE RAMIREZ/CLAUDIA MACIAS/MONICA THORNTON",
+          "phone": "915-225-8000",
+          "fax": "915-225-8003",
+          "name_en": "OXO INTERNATIONAL LTD",
+          "name_zh": null,
+          "address_en": "201 E. MAIN ST. SUITE 300, EL PASO, TEXAS 79901 UNITED STATES",
+          "address_zh": null,
+          "contacts": [
+            {
+              "tel": "915-225-8000",
+              "fax": "915-225-8003"
+            }
+          ]
+        }
+      ],
+      "port_of_discharge_agent": {
+        "name": "MEDITERRANEAN SHIPPING COMPANY (USA) INC.",
+        "address": "4700 W SAM HOUSTON PARKWAY N., SUITE 250, Houston, TX 77041",
+        "phone": "+1 713 681 8880",
+        "fax": "+1 713 681 9681"
+      },
+      "contacts": [
+        {
+          "party": "EXPEDITORS INTERNATIONAL OF WASHINGTON, INC.",
+          "phone": "901-362-9771"
+        },
+        {
+          "party": "OXO INTERNATIONAL LTD",
+          "contact_person": "OSE RAMIREZ/CLAUDIA MACIAS/MONICA THORNTON",
+          "phone": "915-225-8000",
+          "fax": "915-225-8003"
+        },
+        {
+          "party": "MEDITERRANEAN SHIPPING COMPANY (USA) INC.",
+          "phone": "+1 713 681 8880",
+          "fax": "+1 713 681 9681"
+        }
+      ],
+      "vessel": "MSC NELA",
+      "voyage_no": "FV634N",
+      "booking_no": "181AY0266689142A1",
+      "shipment_method": "FCLFCL",
+      "port_of_loading": "YANTIAN, CHINA",
+      "port_of_discharge": "LONG BEACH, UNITED STATES",
+      "place_of_receipt": null,
+      "place_of_delivery": "Arlington, TN, UNITED STATES - Door",
+      "place_of_issue": "Shenzhen",
+      "issue_date": null,
+      "shipped_on_board_date": null,
+      "freight_terms": "Freight Collect",
+      "container_count": 2,
+      "container_type": "40' HIGH CUBE",
+      "total_items": 3846,
+      "total_gross_weight": "12572.500",
+      "gross_weight_unit": "KGS",
+      "total_measurement": "132.280",
+      "measurement_unit": "CU. M.",
+      "carrier_receipt": {
+        "quantity": 2,
+        "unit": "Cntrs"
+      },
+      "containers": [
+        {
+          "container_no": "TXGU7190507",
+          "seal_no": "FJ28938968",
+          "container_type": "40' HIGH CUBE",
+          "cartons": 958,
+          "gross_weight": "7161.999999999999",
+          "gross_weight_unit": "KGS",
+          "measurement": "66.090",
+          "measurement_unit": "CU. M.",
+          "src_pages": [
+            2
+          ],
+          "line_items": [
+            {
+              "row_seq": 1,
+              "src_page": 2,
+              "item_no": "23134000N4",
+              "description": "OXO SW SUCTION FOGLESS MIRROR",
+              "hs_code": "3924900000",
+              "cartons": 494,
+              "gross_weight": "4258.280",
+              "measurement": "41.070",
+              "dimensions": "19.75*15.5*16.6 IN",
+              "lot_no": "83407232001",
+              "size": null,
+              "color": null,
+              "marked_weight": "18.5 LBS",
+              "po_no": "232001",
+              "per_carton_qty": 18,
+              "per_carton_qty_unit": "PCS",
+              "qty": 8892,
+              "qty_unit": "PCS",
+              "barcode": "20719812083401",
+              "package_mark": "MASTER",
+              "country_of_origin": "CHINA"
+            },
+            {
+              "row_seq": 2,
+              "src_page": 2,
+              "item_no": "23227000N1",
+              "description": "OXO SW SUCTION HOOK",
+              "hs_code": "3924900000",
+              "cartons": 252,
+              "gross_weight": "1585.080",
+              "measurement": "11.960",
+              "dimensions": "17.2 x 10.9 x 15.4 IN",
+              "lot_no": "4458232001",
+              "size": null,
+              "color": null,
+              "marked_weight": "14.5 LBS",
+              "po_no": "232001",
+              "per_carton_qty": 36,
+              "per_carton_qty_unit": "PCS",
+              "qty": 9072,
+              "qty_unit": "PCS",
+              "barcode": "20840097744586",
+              "package_mark": "MASTER",
+              "country_of_origin": "CHINA"
+            },
+            {
+              "row_seq": 3,
+              "src_page": 2,
+              "item_no": "23166700N3",
+              "description": "OXO SW STRONGHOLD SUCTION SOAP DISH",
+              "hs_code": "3924900000",
+              "cartons": 212,
+              "gross_weight": "1318.640",
+              "measurement": "13.060",
+              "dimensions": "18.5 x 13 x 15.5 IN",
+              "lot_no": "13789232001",
+              "size": null,
+              "color": null,
+              "marked_weight": "13.7 LBS",
+              "po_no": "232001",
+              "per_carton_qty": 24,
+              "per_carton_qty_unit": "PCS",
+              "qty": 5088,
+              "qty_unit": "PCS",
+              "barcode": "20719812613783",
+              "package_mark": "MASTER",
+              "country_of_origin": "CHINA"
+            }
+          ],
+          "container_size": "40' HIGH CUBE",
+          "measurement_cbm": null,
+          "items": [
+            {
+              "row_seq": 1,
+              "src_page": 2,
+              "item_no": "23134000N4",
+              "description": "OXO SW SUCTION FOGLESS MIRROR",
+              "hs_code": "3924900000",
+              "cartons": 494,
+              "gross_weight": "4258.280",
+              "measurement": "41.070",
+              "dimensions": "19.75*15.5*16.6 IN",
+              "lot_no": "83407232001",
+              "size": null,
+              "color": null,
+              "marked_weight": "18.5 LBS",
+              "po_no": "232001",
+              "per_carton_qty": 18,
+              "per_carton_qty_unit": "PCS",
+              "qty": 8892,
+              "qty_unit": "PCS",
+              "barcode": "20719812083401",
+              "package_mark": "MASTER",
+              "country_of_origin": "CHINA",
+              "gross_weight_kg": "4258.280",
+              "dimensions_raw": "41.070",
+              "row_id": "d01-c001"
+            },
+            {
+              "row_seq": 2,
+              "src_page": 2,
+              "item_no": "23227000N1",
+              "description": "OXO SW SUCTION HOOK",
+              "hs_code": "3924900000",
+              "cartons": 252,
+              "gross_weight": "1585.080",
+              "measurement": "11.960",
+              "dimensions": "17.2 x 10.9 x 15.4 IN",
+              "lot_no": "4458232001",
+              "size": null,
+              "color": null,
+              "marked_weight": "14.5 LBS",
+              "po_no": "232001",
+              "per_carton_qty": 36,
+              "per_carton_qty_unit": "PCS",
+              "qty": 9072,
+              "qty_unit": "PCS",
+              "barcode": "20840097744586",
+              "package_mark": "MASTER",
+              "country_of_origin": "CHINA",
+              "gross_weight_kg": "1585.080",
+              "dimensions_raw": "11.960",
+              "row_id": "d01-c002"
+            },
+            {
+              "row_seq": 3,
+              "src_page": 2,
+              "item_no": "23166700N3",
+              "description": "OXO SW STRONGHOLD SUCTION SOAP DISH",
+              "hs_code": "3924900000",
+              "cartons": 212,
+              "gross_weight": "1318.640",
+              "measurement": "13.060",
+              "dimensions": "18.5 x 13 x 15.5 IN",
+              "lot_no": "13789232001",
+              "size": null,
+              "color": null,
+              "marked_weight": "13.7 LBS",
+              "po_no": "232001",
+              "per_carton_qty": 24,
+              "per_carton_qty_unit": "PCS",
+              "qty": 5088,
+              "qty_unit": "PCS",
+              "barcode": "20719812613783",
+              "package_mark": "MASTER",
+              "country_of_origin": "CHINA",
+              "gross_weight_kg": "1318.640",
+              "dimensions_raw": "13.060",
+              "row_id": "d01-c003"
+            }
+          ]
+        },
+        {
+          "container_no": "FFAU2505695",
+          "seal_no": "FJ28940219",
+          "container_type": "40' HIGH CUBE",
+          "cartons": 2888,
+          "gross_weight": "5410.500",
+          "gross_weight_unit": "KGS",
+          "measurement": "66.190",
+          "measurement_unit": "CU. M.",
+          "src_pages": [
+            2,
+            3
+          ],
+          "line_items": [
+            {
+              "row_seq": 4,
+              "src_page": 3,
+              "item_no": "13206100V1",
+              "description": "OXO GG SUCTION CORNER BASKET",
+              "hs_code": "3924900000",
+              "cartons": null,
+              "gross_weight": null,
+              "measurement": null,
+              "dimensions": "13.1 x 11.5 x 9 IN",
+              "lot_no": "82167232001",
+              "size": null,
+              "color": null,
+              "marked_weight": "3.9 LBS",
+              "po_no": "232001",
+              "per_carton_qty": 3,
+              "per_carton_qty_unit": "PCS",
+              "qty": null,
+              "qty_unit": "PCS",
+              "barcode": "20719812682161",
+              "package_mark": "MASTER",
+              "country_of_origin": "CHINA"
+            },
+            {
+              "row_seq": 5,
+              "src_page": 3,
+              "item_no": "23134000N4",
+              "description": "OXO SW SUCTION FOGLESS MIRROR",
+              "hs_code": "3924900000",
+              "cartons": null,
+              "gross_weight": null,
+              "measurement": null,
+              "dimensions": "19.75*15.5*16.6 IN",
+              "lot_no": "83407232001",
+              "size": null,
+              "color": null,
+              "marked_weight": "18.5 LBS",
+              "po_no": "232001",
+              "per_carton_qty": 18,
+              "per_carton_qty_unit": "PCS",
+              "qty": null,
+              "qty_unit": "PCS",
+              "barcode": "20719812083401",
+              "package_mark": "MASTER",
+              "country_of_origin": "CHINA"
+            }
+          ],
+          "container_size": "40' HIGH CUBE",
+          "measurement_cbm": null,
+          "items": [
+            {
+              "row_seq": 4,
+              "src_page": 3,
+              "item_no": "13206100V1",
+              "description": "OXO GG SUCTION CORNER BASKET",
+              "hs_code": "3924900000",
+              "cartons": null,
+              "gross_weight": null,
+              "measurement": null,
+              "dimensions": "13.1 x 11.5 x 9 IN",
+              "lot_no": "82167232001",
+              "size": null,
+              "color": null,
+              "marked_weight": "3.9 LBS",
+              "po_no": "232001",
+              "per_carton_qty": 3,
+              "per_carton_qty_unit": "PCS",
+              "qty": null,
+              "qty_unit": "PCS",
+              "barcode": "20719812682161",
+              "package_mark": "MASTER",
+              "country_of_origin": "CHINA",
+              "row_id": "d01-c004"
+            },
+            {
+              "row_seq": 5,
+              "src_page": 3,
+              "item_no": "23134000N4",
+              "description": "OXO SW SUCTION FOGLESS MIRROR",
+              "hs_code": "3924900000",
+              "cartons": null,
+              "gross_weight": null,
+              "measurement": null,
+              "dimensions": "19.75*15.5*16.6 IN",
+              "lot_no": "83407232001",
+              "size": null,
+              "color": null,
+              "marked_weight": "18.5 LBS",
+              "po_no": "232001",
+              "per_carton_qty": 18,
+              "per_carton_qty_unit": "PCS",
+              "qty": null,
+              "qty_unit": "PCS",
+              "barcode": "20719812083401",
+              "package_mark": "MASTER",
+              "country_of_origin": "CHINA",
+              "row_id": "d01-c005"
+            }
+          ]
+        }
+      ],
+      "line_items": [],
+      "bank_info": null,
+      "extraction_warnings": [
+        "Sea waybill and both rider pages merged into one document.",
+        "Document explicitly marked DRAFT on page 1.",
+        "Second container FFAU2505695 begins on page 2 and continues on page 3; seal number FJ28940219 and SKU marks were associated with the same container.",
+        "Container FFAU2505695 lists two product descriptions under one combined shipment entry of 2888 cartons, 5410.500 kgs and 66.190 cu. m. Individual product carton counts, weights and measurements are not separately printed.",
+        "Total Items 3846 represents the aggregate carton count: 494 + 252 + 212 + 2888 = 3846.",
+        "The three separately printed gross weights for container TXGU7190507 sum to 7162.000 kgs. This is a calculated value, not a separately printed container total.",
+        "Product quantities of 8892, 9072 and 5088 PCS are calculated from printed carton counts and per-carton quantities; they are not explicitly printed as totals.",
+        "The two product descriptions under container FFAU2505695 are preserved as distinct line items without assigning unsupported individual carton quantities.",
+        "Place of receipt and shipment dates contain placeholder X characters and were recorded as null.",
+        "The document states 2 Two rider pages, both included in this extraction."
+      ],
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "date": null,
+      "buyer": {
+        "name": "OXO INTERNATIONAL LTD",
+        "address": "201 E. MAIN ST. SUITE 300, EL PASO, TX 79901",
+        "name_en": "OXO INTERNATIONAL LTD",
+        "name_zh": null,
+        "address_en": "201 E. MAIN ST. SUITE 300, EL PASO, TX 79901",
+        "address_zh": null
+      },
+      "shipment": {
+        "vessel": "MSC NELA",
+        "pol": "YANTIAN, CHINA",
+        "pod": "LONG BEACH, UNITED STATES",
+        "place_of_delivery": "Arlington, TN, UNITED STATES - Door",
+        "booking_no": "181AY0266689142A1",
+        "carrier": {
+          "name": "MEDITERRANEAN SHIPPING COMPANY S.A.",
+          "address": "12-14, chemin Rieu, 1208 GENEVA, Switzerland",
+          "website": "www.msc.com",
+          "lloyds_imo_no": "9839296"
+        }
+      },
+      "terms": {
+        "freight_terms": "Freight Collect"
+      },
+      "extraction": {
+        "method": "ai_builder_prompt",
+        "model_tier": "standard",
+        "chunk_ids": [
+          "c01"
+        ]
+      },
+      "doc_id": "d01"
+    },
+    {
+      "doc_type": "supplier_invoice",
+      "source_pages": [
+        4
+      ],
+      "document_no": "INV-0227-26-55",
+      "document_date": "SEP 02, 2026",
+      "is_draft": false,
+      "seller": {
+        "name": "BOFORD CREATION LIMITED",
+        "name_zh": "本創有限公司",
+        "address": "WORKSHOP 13 5/F BLOCK B VERISTRONG INDUSTRIAL CENTRE, NO.34-36 AU PUI WAN STREET SHATIN NT.",
+        "address_zh": "新界沙田坳背灣街34-36號豐盛工業中心B座5樓13室",
+        "tel": "(852)2581-1655",
+        "fax": "(852) 2541-7372",
+        "name_en": "BOFORD CREATION LIMITED",
+        "address_en": "WORKSHOP 13 5/F BLOCK B VERISTRONG INDUSTRIAL CENTRE, NO.34-36 AU PUI WAN STREET SHATIN NT.",
+        "contacts": [
+          {
+            "tel": "(852)2581-1655",
+            "fax": "(852) 2541-7372"
+          }
+        ]
+      },
+      "buyer": {
+        "name": "HELEN OF TROY MACAO LIMITED",
+        "address": "AVENIDA XIAN XING HAI NO.105\nCENTRO GOLDEN DRAGON\n14 ANDAR H,I,J,K MACAU",
+        "tel": "(853)2875- 3288",
+        "fax": "(853)2875- 3328",
+        "name_en": "HELEN OF TROY MACAO LIMITED",
+        "name_zh": null,
+        "address_en": "AVENIDA XIAN XING HAI NO.105\nCENTRO GOLDEN DRAGON\n14 ANDAR H,I,J,K MACAU",
+        "address_zh": null,
+        "contacts": [
+          {
+            "tel": "(853)2875- 3288",
+            "fax": "(853)2875- 3328"
+          }
+        ]
+      },
+      "manufacturer": {
+        "name": "Dongguan Benchuang Plastics & Metals Co Ltd.",
+        "address": "No. 66 13th Road Longyan AVE, Longyan Village Humen Dongguan\nGuangdong. Post code 523920",
+        "tel": "(86)769-85557561、2",
+        "fax": "(86)769-85551023",
+        "name_en": "Dongguan Benchuang Plastics & Metals Co Ltd.",
+        "name_zh": null,
+        "address_en": "No. 66 13th Road Longyan AVE, Longyan Village Humen Dongguan\nGuangdong. Post code 523920",
+        "address_zh": null,
+        "contacts": [
+          {
+            "tel": "(86)769-85557561、2",
+            "fax": "(86)769-85551023"
+          }
+        ]
+      },
+      "contacts": [
+        {
+          "party": "BOFORD CREATION LIMITED",
+          "tel": "(852)2581-1655",
+          "fax": "(852) 2541-7372"
+        },
+        {
+          "party": "Dongguan Benchuang Plastics & Metals Co Ltd.",
+          "tel": "(86)769-85557561、2",
+          "fax": "(86)769-85551023"
+        },
+        {
+          "party": "HELEN OF TROY MACAO LIMITED",
+          "tel": "(853)2875- 3288",
+          "fax": "(853)2875- 3328"
+        }
+      ],
+      "bank_info": {
+        "remittance_instruction": "PLEASE ARRANGE T/T OUR A/C AS BELOW :",
+        "bank_name": "BANK OF CHINA (HONG KONG) LTD.",
+        "bank_address": null,
+        "account_name": "BOFORD CREATION LIMITED",
+        "account_type": "MULTI C/A S/A",
+        "account_no": "012-709-9-205886-9",
+        "swift_code": "BKCHHKHHXXX"
+      },
+      "vessel_voyage": "MSC NELA V.FV634N",
+      "sailing_date": "SEP 05, 2026",
+      "port_of_loading": "YANTIAN",
+      "port_of_discharge": "LONG BEACH, US",
+      "payment_terms": "T/T - 90 DAYS AFTER SHIPMENT",
+      "incoterm": "FOB YANTIAN",
+      "country_of_origin": "China",
+      "remarks": [
+        "Country of origin : Made in China"
+      ],
+      "currency": "USD",
+      "line_items": [
+        {
+          "row_seq": 1,
+          "src_page": 4,
+          "po_no": "232001",
+          "po_line": "2",
+          "item_no": "13206100V1",
+          "description": "OXO GG SUCTION CORNER BASKET",
+          "qty": 8634,
+          "qty_unit": "PC",
+          "unit_price": "2.719",
+          "amount": "23475.85",
+          "row_id": "d02-r001"
+        },
+        {
+          "row_seq": 2,
+          "src_page": 4,
+          "po_no": "232001",
+          "po_line": "3",
+          "item_no": "23134000N4",
+          "description": "OXO SW SUCTION FOGLESS MIRROR",
+          "qty": 180,
+          "qty_unit": "PC",
+          "unit_price": "3.052",
+          "amount": "549.36",
+          "row_id": "d02-r002"
+        },
+        {
+          "row_seq": 3,
+          "src_page": 4,
+          "po_no": "232001",
+          "po_line": "3",
+          "item_no": "23134000N4",
+          "description": "OXO SW SUCTION FOGLESS MIRROR",
+          "qty": 8892,
+          "qty_unit": "PC",
+          "unit_price": "3.052",
+          "amount": "27138.38",
+          "row_id": "d02-r003"
+        },
+        {
+          "row_seq": 4,
+          "src_page": 4,
+          "po_no": "232001",
+          "po_line": "4",
+          "item_no": "23227000N1",
+          "description": "OXO SW SUCTION HOOK",
+          "qty": 9072,
+          "qty_unit": "PC",
+          "unit_price": "1.397",
+          "amount": "12673.58",
+          "row_id": "d02-r004"
+        },
+        {
+          "row_seq": 5,
+          "src_page": 4,
+          "po_no": "232001",
+          "po_line": "5",
+          "item_no": "23166700N3",
+          "description": "OXO SW SUCTION SOAP DISH",
+          "qty": 5088,
+          "qty_unit": "PC",
+          "unit_price": "1.569",
+          "amount": "7983.07",
+          "row_id": "d02-r005"
+        }
+      ],
+      "totals": {
+        "amount": "71820.25",
+        "amount_in_words": "UNITED STATES DOLLARS SEVENTY ONE THOUSAND EIGHT HUNDRED TWENTY AND CENTS TWENTY FIVE ONLY."
+      },
+      "pages": [
+        4
+      ],
+      "date": "SEP 02, 2026",
+      "shipment": {
+        "sailing_or_etd_date": "SEP 05, 2026",
+        "pol": "YANTIAN",
+        "pod": "LONG BEACH, US",
+        "country_of_origin": "China"
+      },
+      "terms": {
+        "payment": "T/T - 90 DAYS AFTER SHIPMENT",
+        "incoterm": "FOB YANTIAN"
+      },
+      "containers": [],
+      "extraction": {
+        "method": "ai_builder_prompt",
+        "model_tier": "premium",
+        "chunk_ids": [
+          "c02"
+        ]
+      },
+      "doc_id": "d02"
+    },
+    {
+      "doc_type": "packing_list",
+      "source_pages": [
+        5,
+        6
+      ],
+      "document_no": "INV-0227-26-55",
+      "invoice_no": "INV-0227-26-55",
+      "document_date": "SEP 02, 2026",
+      "is_draft": false,
+      "issuer": {
+        "name": "BOFORD CREATION LIMITED",
+        "name_zh": "本創有限公司",
+        "address": "WORKSHOP 13 5/F BLOCK B VERISTRONG INDUSTRIAL CENTRE, NO.34-36 AU PUI WAN STREET SHATIN NT.",
+        "address_zh": "新界沙田坳背灣街34-36號豐盛工業中心B座5樓13室",
+        "tel": "(852)2581-1655",
+        "fax": "(852) 2541-7372"
+      },
+      "consignee": {
+        "name": "OXO INTERNATIONAL LTD",
+        "address": null,
+        "tel": null,
+        "fax": null
+      },
+      "manufacturer": {
+        "name": "Dongguan Benchuang Plastics & Metals Co Ltd.",
+        "address": "No. 66 13th Road Longyan AVE, Longyan Village Humen Dongguan\nGuangdong. Post code 523920",
+        "tel": "(86)769-85557561、2",
+        "fax": "(86)769-85551023",
+        "name_en": "Dongguan Benchuang Plastics & Metals Co Ltd.",
+        "name_zh": null,
+        "address_en": "No. 66 13th Road Longyan AVE, Longyan Village Humen Dongguan\nGuangdong. Post code 523920",
+        "address_zh": null,
+        "contacts": [
+          {
+            "tel": "(86)769-85557561、2",
+            "fax": "(86)769-85551023"
+          }
+        ]
+      },
+      "contacts": [
+        {
+          "party": "BOFORD CREATION LIMITED",
+          "tel": "(852)2581-1655",
+          "fax": "(852) 2541-7372"
+        },
+        {
+          "party": "Dongguan Benchuang Plastics & Metals Co Ltd.",
+          "tel": "(86)769-85557561、2",
+          "fax": "(86)769-85551023"
+        }
+      ],
+      "vessel_voyage": "MSC NELA V.FV634N",
+      "sailing_date": "SEP 05, 2026",
+      "port_of_loading": "YANTIAN",
+      "port_of_discharge": "LONG BEACH, US",
+      "containers": [
+        {
+          "src_page": 5,
+          "booking_no": "181AY0266689143A1",
+          "container_no": "FFAU2505695",
+          "seal_no": "FJ28940219",
+          "container_count": 1,
+          "container_type": "40HQ",
+          "volume_cbm": "66.19",
+          "marks_and_numbers": "OXO",
+          "totals": {
+            "cartons": 2888,
+            "qty": 8814,
+            "qty_unit": "PCS",
+            "net_weight_kg": "3737.44",
+            "gross_weight_kg": "5410.50"
+          },
+          "container_size": "40HQ",
+          "measurement_cbm": "66.19",
+          "cartons": 2888,
+          "qty": 8814,
+          "net_weight_kg": "3737.44",
+          "gross_weight_kg": "5410.50",
+          "items": []
+        },
+        {
+          "src_page": 6,
+          "booking_no": "181AY0266689142A1",
+          "container_no": "TXGU7190507",
+          "seal_no": "FJ28938968",
+          "container_count": 1,
+          "container_type": "40HQ",
+          "volume_cbm": "66.09",
+          "marks_and_numbers": "OXO",
+          "totals": {
+            "cartons": 958,
+            "qty": 23052,
+            "qty_unit": "PCS",
+            "net_weight_kg": "4507.96",
+            "gross_weight_kg": "7162.00"
+          },
+          "container_size": "40HQ",
+          "measurement_cbm": "66.09",
+          "cartons": 958,
+          "qty": 23052,
+          "net_weight_kg": "4507.96",
+          "gross_weight_kg": "7162.00",
+          "items": []
+        }
+      ],
+      "line_items": [
+        {
+          "row_seq": 1,
+          "src_page": 5,
+          "container_no": "FFAU2505695",
+          "po_no": "232001",
+          "po_line": "2",
+          "item_no": "13206100V1",
+          "description": "OXO GG SUCTION CORNER BASKET",
+          "carton_range": "1 - 2878",
+          "cartons": 2878,
+          "per_carton_dimensions": "33.2*30*22.8CM",
+          "per_carton_qty": 3,
+          "qty": 8634,
+          "qty_unit": "PCS",
+          "per_carton_net_weight_kg": "1.28",
+          "per_carton_gross_weight_kg": "1.85",
+          "net_weight_kg": "3683.84",
+          "gross_weight_kg": "5324.30",
+          "volume_cbm": "65.36",
+          "measurement_cbm": "65.36",
+          "dimensions_raw": "33.2*30*22.8CM",
+          "row_id": "d03-r001"
+        },
+        {
+          "row_seq": 2,
+          "src_page": 5,
+          "container_no": "FFAU2505695",
+          "po_no": "232001",
+          "po_line": "3",
+          "item_no": "23134000N4",
+          "description": "OXO SW SUCTION FOGLESS MIRROR",
+          "carton_range": "1 - 10",
+          "cartons": 10,
+          "per_carton_dimensions": "50.5*39.2*42CM",
+          "per_carton_qty": 18,
+          "qty": 180,
+          "qty_unit": "PCS",
+          "per_carton_net_weight_kg": "5.36",
+          "per_carton_gross_weight_kg": "8.62",
+          "net_weight_kg": "53.60",
+          "gross_weight_kg": "86.20",
+          "volume_cbm": "0.83",
+          "measurement_cbm": "0.83",
+          "dimensions_raw": "50.5*39.2*42CM",
+          "row_id": "d03-r002"
+        },
+        {
+          "row_seq": 3,
+          "src_page": 6,
+          "container_no": "TXGU7190507",
+          "po_no": "232001",
+          "po_line": "3",
+          "item_no": "23134000N4",
+          "description": "OXO SW SUCTION FOGLESS MIRROR",
+          "carton_range": "1 - 494",
+          "cartons": 494,
+          "per_carton_dimensions": "50.5*39.2*42CM",
+          "per_carton_qty": 18,
+          "qty": 8892,
+          "qty_unit": "PCS",
+          "per_carton_net_weight_kg": "5.36",
+          "per_carton_gross_weight_kg": "8.62",
+          "net_weight_kg": "2647.84",
+          "gross_weight_kg": "4258.28",
+          "volume_cbm": "41.07",
+          "measurement_cbm": "41.07",
+          "dimensions_raw": "50.5*39.2*42CM",
+          "row_id": "d03-r003"
+        },
+        {
+          "row_seq": 4,
+          "src_page": 6,
+          "container_no": "TXGU7190507",
+          "po_no": "232001",
+          "po_line": "4",
+          "item_no": "23227000N1",
+          "description": "OXO SW SUCTION HOOK",
+          "carton_range": "1 - 252",
+          "cartons": 252,
+          "per_carton_dimensions": "43.7*27.7*39.2CM",
+          "per_carton_qty": 36,
+          "qty": 9072,
+          "qty_unit": "PCS",
+          "per_carton_net_weight_kg": "4.05",
+          "per_carton_gross_weight_kg": "6.29",
+          "net_weight_kg": "1020.60",
+          "gross_weight_kg": "1585.08",
+          "volume_cbm": "11.96",
+          "measurement_cbm": "11.96",
+          "dimensions_raw": "43.7*27.7*39.2CM",
+          "row_id": "d03-r004"
+        },
+        {
+          "row_seq": 5,
+          "src_page": 6,
+          "container_no": "TXGU7190507",
+          "po_no": "232001",
+          "po_line": "5",
+          "item_no": "23166700N3",
+          "description": "OXO SW SUCTION SOAP DISH",
+          "carton_range": "1 - 212",
+          "cartons": 212,
+          "per_carton_dimensions": "47.1*33.1*39.5CM",
+          "per_carton_qty": 24,
+          "qty": 5088,
+          "qty_unit": "PCS",
+          "per_carton_net_weight_kg": "3.96",
+          "per_carton_gross_weight_kg": "6.22",
+          "net_weight_kg": "839.52",
+          "gross_weight_kg": "1318.64",
+          "volume_cbm": "13.06",
+          "measurement_cbm": "13.06",
+          "dimensions_raw": "47.1*33.1*39.5CM",
+          "row_id": "d03-r005"
+        }
+      ],
+      "totals": null,
+      "pages": [
+        5,
+        6
+      ],
+      "date": "SEP 02, 2026",
+      "seller": {
+        "name": "BOFORD CREATION LIMITED",
+        "name_zh": "本創有限公司",
+        "address": "WORKSHOP 13 5/F BLOCK B VERISTRONG INDUSTRIAL CENTRE, NO.34-36 AU PUI WAN STREET SHATIN NT.",
+        "address_zh": "新界沙田坳背灣街34-36號豐盛工業中心B座5樓13室",
+        "tel": "(852)2581-1655",
+        "fax": "(852) 2541-7372",
+        "name_en": "BOFORD CREATION LIMITED",
+        "address_en": "WORKSHOP 13 5/F BLOCK B VERISTRONG INDUSTRIAL CENTRE, NO.34-36 AU PUI WAN STREET SHATIN NT.",
+        "contacts": [
+          {
+            "tel": "(852)2581-1655",
+            "fax": "(852) 2541-7372"
+          }
+        ]
+      },
+      "buyer": {
+        "name": "OXO INTERNATIONAL LTD",
+        "address": null,
+        "tel": null,
+        "fax": null,
+        "name_en": "OXO INTERNATIONAL LTD",
+        "name_zh": null,
+        "address_en": null,
+        "address_zh": null
+      },
+      "shipment": {
+        "sailing_or_etd_date": "SEP 05, 2026",
+        "pol": "YANTIAN",
+        "pod": "LONG BEACH, US"
+      },
+      "extraction": {
+        "method": "ai_builder_prompt",
+        "model_tier": "premium",
+        "chunk_ids": [
+          "c02"
+        ]
+      },
+      "doc_id": "d03"
+    },
+    {
+      "doc_type": "factory_pack_declaration",
+      "document_no": null,
+      "src_pages": [
+        7
+      ],
+      "is_draft": false,
+      "title": "Factory Pack Declaration and Importer Security Filing",
+      "importer_of_record_no": null,
+      "consignee_no": null,
+      "buyer": {
+        "business_name": "OXO INTERNATIONAL LTD",
+        "address": "201 E. Main St. Suite 300, El Paso, TX 79901",
+        "contact_person": null,
+        "phone": null,
+        "city": null,
+        "state": null,
+        "zip_code": null,
+        "country": null,
+        "name_en": "OXO INTERNATIONAL LTD",
+        "name_zh": null,
+        "address_en": "201 E. Main St. Suite 300, El Paso, TX 79901",
+        "address_zh": null
+      },
+      "ship_to": {
+        "business_name": "OXO INTERNATIONAL LTD",
+        "address": "201 E. Main St. Suite 300, El Paso, TX 79901",
+        "contact_person": null,
+        "phone": null,
+        "city": null,
+        "state": null,
+        "zip_code": null,
+        "country": null,
+        "name_en": "OXO INTERNATIONAL LTD",
+        "name_zh": null,
+        "address_en": "201 E. Main St. Suite 300, El Paso, TX 79901",
+        "address_zh": null
+      },
+      "seller": {
+        "business_name": "BOFORD CREATION LIMITED",
+        "address": "Workshop 13 5/F, Block B Veristrong Industrial Centre, No.34-36 AU PUI WAN Street Shatin New Territories HONGKONG",
+        "contact_person": null,
+        "phone": null,
+        "tax_id": null,
+        "city": null,
+        "state": null,
+        "zip_code": null,
+        "country": null,
+        "name_en": "BOFORD CREATION LIMITED",
+        "name_zh": null,
+        "address_en": "Workshop 13 5/F, Block B Veristrong Industrial Centre, No.34-36 AU PUI WAN Street Shatin New Territories HONGKONG",
+        "address_zh": null
+      },
+      "manufacturer": {
+        "business_name": "Dongguan Benchuang Plastics & Metals Co.,Ltd",
+        "address": "No.66 13th Longyan Load Longyan AVE Humen Town Dongguan Guangdong",
+        "contact_person": "Yoyo Zhang",
+        "phone": "+86 0769-85557571",
+        "tax_id": null,
+        "city": null,
+        "state": null,
+        "zip_code": null,
+        "country": "China",
+        "name_en": "Dongguan Benchuang Plastics & Metals Co.,Ltd",
+        "name_zh": null,
+        "address_en": "No.66 13th Longyan Load Longyan AVE Humen Town Dongguan Guangdong, China",
+        "address_zh": null,
+        "contacts": [
+          {
+            "name": "Yoyo Zhang",
+            "tel": "+86 0769-85557571"
+          }
+        ]
+      },
+      "contacts": [
+        {
+          "party": "manufacturer",
+          "name": "Yoyo Zhang",
+          "phone": "+86 0769-85557571",
+          "fax": null,
+          "email": null
+        }
+      ],
+      "bank_info": null,
+      "booking_info": {
+        "master_bill_of_lading_no": null,
+        "master_scac": null,
+        "house_bill_of_lading_no": null,
+        "house_scac": null,
+        "gtn_order_no": "202654930290",
+        "carrier": "MSC",
+        "booking_no": "181AY0266689143A1 & 181AY0266689142A1",
+        "vessel": "MSC NELA",
+        "voyage": "FV634N",
+        "port_of_loading": "YANTIAN",
+        "port_of_delivery": "ARLINGTON, TN (SHELBY)",
+        "country_of_origin": "CHINA",
+        "total_containers_printed": "3846 CTNS",
+        "master_bill_of_lading_selected": true,
+        "house_bill_of_lading_selected": false
+      },
+      "shipper_selection": {
+        "shipper_is_seller": false,
+        "shipper_is_manufacturer": false
+      },
+      "stuffing_location": {
+        "same_as_manufacturer": null,
+        "address": null
+      },
+      "containers": [
+        {
+          "container_seq": 1,
+          "container_no": "FFAU2505695",
+          "seal_no": "FJ28940219",
+          "container_size": "1*40HQ",
+          "container_return_date": "9/2/2026",
+          "src_page": 7,
+          "line_items": [
+            {
+              "row_seq": 1,
+              "src_page": 7,
+              "seq": 1,
+              "po_no": "232001",
+              "po_line": "2",
+              "item_no": "13206100V1",
+              "hs_code": "392490",
+              "cartons": 2878,
+              "qty": 8634,
+              "qty_unit": "PCS",
+              "cbm": "65.36",
+              "kgs": "5324.3",
+              "pallets": null
+            },
+            {
+              "row_seq": 2,
+              "src_page": 7,
+              "seq": 2,
+              "po_no": "232001",
+              "po_line": "3",
+              "item_no": "23134000N4",
+              "hs_code": "392490",
+              "cartons": 10,
+              "qty": 180,
+              "qty_unit": "PCS",
+              "cbm": "0.83",
+              "kgs": "86.2",
+              "pallets": null
+            }
+          ],
+          "totals": {
+            "cartons": 2888,
+            "qty": 8814,
+            "cbm": "66.19",
+            "kgs": "5410.50",
+            "pallets": null
+          },
+          "return_date": "9/2/2026",
+          "measurement_cbm": "66.19",
+          "cartons": 2888,
+          "qty": 8814,
+          "gross_weight_kg": "5410.50",
+          "items": [
+            {
+              "row_seq": 1,
+              "src_page": 7,
+              "seq": 1,
+              "po_no": "232001",
+              "po_line": "2",
+              "item_no": "13206100V1",
+              "hs_code": "392490",
+              "cartons": 2878,
+              "qty": 8634,
+              "qty_unit": "PCS",
+              "cbm": "65.36",
+              "kgs": "5324.3",
+              "pallets": null,
+              "gross_weight_kg": "5324.3",
+              "measurement_cbm": "65.36",
+              "row_id": "d04-c001"
+            },
+            {
+              "row_seq": 2,
+              "src_page": 7,
+              "seq": 2,
+              "po_no": "232001",
+              "po_line": "3",
+              "item_no": "23134000N4",
+              "hs_code": "392490",
+              "cartons": 10,
+              "qty": 180,
+              "qty_unit": "PCS",
+              "cbm": "0.83",
+              "kgs": "86.2",
+              "pallets": null,
+              "gross_weight_kg": "86.2",
+              "measurement_cbm": "0.83",
+              "row_id": "d04-c002"
+            }
+          ]
+        },
+        {
+          "container_seq": 2,
+          "container_no": "TXGU7190507",
+          "seal_no": "FJ28938968",
+          "container_size": "1*40HQ",
+          "container_return_date": "9/2/2026",
+          "src_page": 7,
+          "line_items": [
+            {
+              "row_seq": 3,
+              "src_page": 7,
+              "seq": 1,
+              "po_no": "232001",
+              "po_line": "3",
+              "item_no": "23134000N4",
+              "hs_code": "392490",
+              "cartons": 494,
+              "qty": 8892,
+              "qty_unit": "PCS",
+              "cbm": "41.07",
+              "kgs": "4258.28",
+              "pallets": null
+            },
+            {
+              "row_seq": 4,
+              "src_page": 7,
+              "seq": 2,
+              "po_no": "232001",
+              "po_line": "4",
+              "item_no": "23227000N1",
+              "hs_code": "392490",
+              "cartons": 252,
+              "qty": 9072,
+              "qty_unit": "PCS",
+              "cbm": "11.96",
+              "kgs": "1585.08",
+              "pallets": null
+            },
+            {
+              "row_seq": 5,
+              "src_page": 7,
+              "seq": 3,
+              "po_no": "232001",
+              "po_line": "5",
+              "item_no": "23166700N3",
+              "hs_code": "392490",
+              "cartons": 212,
+              "qty": 5088,
+              "qty_unit": "PCS",
+              "cbm": "13.06",
+              "kgs": "1318.64",
+              "pallets": null
+            }
+          ],
+          "totals": {
+            "cartons": 958,
+            "qty": 23052,
+            "cbm": "66.09",
+            "kgs": "7162",
+            "pallets": null
+          },
+          "return_date": "9/2/2026",
+          "measurement_cbm": "66.09",
+          "cartons": 958,
+          "qty": 23052,
+          "gross_weight_kg": "7162",
+          "items": [
+            {
+              "row_seq": 3,
+              "src_page": 7,
+              "seq": 1,
+              "po_no": "232001",
+              "po_line": "3",
+              "item_no": "23134000N4",
+              "hs_code": "392490",
+              "cartons": 494,
+              "qty": 8892,
+              "qty_unit": "PCS",
+              "cbm": "41.07",
+              "kgs": "4258.28",
+              "pallets": null,
+              "gross_weight_kg": "4258.28",
+              "measurement_cbm": "41.07",
+              "row_id": "d04-c003"
+            },
+            {
+              "row_seq": 4,
+              "src_page": 7,
+              "seq": 2,
+              "po_no": "232001",
+              "po_line": "4",
+              "item_no": "23227000N1",
+              "hs_code": "392490",
+              "cartons": 252,
+              "qty": 9072,
+              "qty_unit": "PCS",
+              "cbm": "11.96",
+              "kgs": "1585.08",
+              "pallets": null,
+              "gross_weight_kg": "1585.08",
+              "measurement_cbm": "11.96",
+              "row_id": "d04-c004"
+            },
+            {
+              "row_seq": 5,
+              "src_page": 7,
+              "seq": 3,
+              "po_no": "232001",
+              "po_line": "5",
+              "item_no": "23166700N3",
+              "hs_code": "392490",
+              "cartons": 212,
+              "qty": 5088,
+              "qty_unit": "PCS",
+              "cbm": "13.06",
+              "kgs": "1318.64",
+              "pallets": null,
+              "gross_weight_kg": "1318.64",
+              "measurement_cbm": "13.06",
+              "row_id": "d04-c005"
+            }
+          ]
+        }
+      ],
+      "line_items": [],
+      "totals": {
+        "containers_with_data": 2,
+        "cartons": 3846,
+        "qty": 31866,
+        "qty_unit": "PCS",
+        "cbm": "132.28",
+        "kgs": "12572.50",
+        "pallets": null,
+        "measurement_cbm": "132.28"
+      },
+      "extraction_warnings": [
+        "The field labeled 'Total # of Cntrs in this shipment' contains the exact printed value '3846 CTNS'. This represents cartons rather than a container count. The printed value has been preserved without correction.",
+        "Container blocks 3, 4, and 5 are unfilled templates and have been excluded from the containers array.",
+        "The five product rows are preserved individually, including PO 232001 line 3, which appears in both containers.",
+        "The document does not explicitly print a combined shipment total for cartons, pieces, CBM, or KGS. The totals object contains calculated sums of the two populated container totals.",
+        "The shipper selection radio buttons appear unfilled; neither Seller nor Manufacturer is confirmed.",
+        "The stuffing location Yes and No radio buttons appear unfilled; the selection cannot be determined."
+      ],
+      "pages": [
+        7
+      ],
+      "title_raw": "Factory Pack Declaration and Importer Security Filing",
+      "date": null,
+      "extraction": {
+        "method": "ai_builder_prompt",
+        "model_tier": "standard",
+        "chunk_ids": [
+          "c03"
+        ]
+      },
+      "doc_id": "d04"
+    },
+    {
+      "doc_type": "ht_invoice",
+      "document_no": "93026",
+      "src_pages": [
+        9
+      ],
+      "is_draft": false,
+      "seller": {
+        "name": "HELEN OF TROY MACAO LIMITED",
+        "address": "Avenida Xian Xing Hai No. 105, Centro Golden Dragon, 14 andar H. I. J. K. Macau",
+        "name_en": "HELEN OF TROY MACAO LIMITED",
+        "name_zh": null,
+        "address_en": "Avenida Xian Xing Hai No. 105, Centro Golden Dragon, 14 andar H. I. J. K. Macau",
+        "address_zh": null
+      },
+      "bill_to": {
+        "name": "OXO INTERNATIONAL",
+        "address": "OXO INTERNATIONAL, 201 E MAIN ST SUITE 300, EL PASO TX, 79901",
+        "country": "United States"
+      },
+      "ship_to": {
+        "name": "OXO INTERNATIONAL INTERNAL",
+        "address": "OXO ARLINGTON (HMO TO OXT), 225 HICKORY WITHE RD, ARLINGTON, TN 30082",
+        "country": "United States",
+        "name_en": "OXO INTERNATIONAL INTERNAL",
+        "name_zh": null,
+        "address_en": "OXO ARLINGTON (HMO TO OXT), 225 HICKORY WITHE RD, ARLINGTON, TN 30082, United States",
+        "address_zh": null
+      },
+      "customer_information": "OXO INTERNATIONAL INTERNAL",
+      "terms_of_sale": "60 DAYS EOM",
+      "shipping_method": "FOB",
+      "currency": "USD",
+      "ship_via": "OCEAN",
+      "invoice_date": "2026-09-09",
+      "ship_date": "2026-09-09",
+      "freight_terms": "Paid",
+      "bill_of_lading_no": "MEDUAAR29572",
+      "shipper": "MSCU- MSC TRANSPORT",
+      "vessel_name": "FV634N MSC NELA",
+      "special_instructions": null,
+      "bank_info": null,
+      "contacts": null,
+      "line_items": [
+        {
+          "row_seq": 1,
+          "src_page": 9,
+          "invoice_no": "93026",
+          "po_no": "324904",
+          "po_line": null,
+          "sales_order_no": "SO",
+          "customer_po_no": null,
+          "item_no": "13206100V1",
+          "description": "OXO GG SUCTION CORNER BASKET",
+          "qty": 2445,
+          "qty_unit": null,
+          "cartons": 815,
+          "country_of_origin": "China",
+          "hs_code": "3924.90.5650",
+          "unit_price": "3.69784",
+          "amount": "9041.22",
+          "row_id": "d05-r001"
+        },
+        {
+          "row_seq": 2,
+          "src_page": 9,
+          "invoice_no": "93026",
+          "po_no": "324904",
+          "po_line": null,
+          "sales_order_no": "SO",
+          "customer_po_no": null,
+          "item_no": "13206100V1",
+          "description": "OXO GG SUCTION CORNER BASKET",
+          "qty": 6189,
+          "qty_unit": null,
+          "cartons": 2063,
+          "country_of_origin": "China",
+          "hs_code": "3924.90.5650",
+          "unit_price": "3.69784",
+          "amount": "22885.93",
+          "row_id": "d05-r002"
+        },
+        {
+          "row_seq": 3,
+          "src_page": 9,
+          "invoice_no": "93026",
+          "po_no": "324904",
+          "po_line": null,
+          "sales_order_no": "SO",
+          "customer_po_no": null,
+          "item_no": "23134000N4",
+          "description": "OXO SW SUCTION FOGLESS MIRROR",
+          "qty": 180,
+          "qty_unit": null,
+          "cartons": 10,
+          "country_of_origin": "China",
+          "hs_code": "3924.90.5650",
+          "unit_price": "4.15072",
+          "amount": "747.13",
+          "row_id": "d05-r003"
+        },
+        {
+          "row_seq": 4,
+          "src_page": 9,
+          "invoice_no": "93026",
+          "po_no": "324905",
+          "po_line": null,
+          "sales_order_no": "SO",
+          "customer_po_no": null,
+          "item_no": "23227000N1",
+          "description": "OXO SW SUCTION HOOK",
+          "qty": 9072,
+          "qty_unit": null,
+          "cartons": 252,
+          "country_of_origin": "China",
+          "hs_code": "3924.90.5650",
+          "unit_price": "1.89992",
+          "amount": "17236.07",
+          "row_id": "d05-r004"
+        },
+        {
+          "row_seq": 5,
+          "src_page": 9,
+          "invoice_no": "93026",
+          "po_no": "324905",
+          "po_line": null,
+          "sales_order_no": "SO",
+          "customer_po_no": null,
+          "item_no": "23134000N4",
+          "description": "OXO SW SUCTION FOGLESS MIRROR",
+          "qty": 8892,
+          "qty_unit": null,
+          "cartons": 494,
+          "country_of_origin": "China",
+          "hs_code": "3924.90.5650",
+          "unit_price": "4.15072",
+          "amount": "36908.20",
+          "row_id": "d05-r005"
+        },
+        {
+          "row_seq": 6,
+          "src_page": 9,
+          "invoice_no": "93026",
+          "po_no": "324905",
+          "po_line": null,
+          "sales_order_no": "SO",
+          "customer_po_no": null,
+          "item_no": "23166700N3",
+          "description": "OXO SW SUCTION SOAP DISH",
+          "qty": 5088,
+          "qty_unit": null,
+          "cartons": 212,
+          "country_of_origin": "China",
+          "hs_code": "3924.90.5650",
+          "unit_price": "2.13384",
+          "amount": "10856.98",
+          "row_id": "d05-r006"
+        }
+      ],
+      "totals": {
+        "total_amount": "97675.53",
+        "currency": "USD",
+        "total_qty": null,
+        "total_cartons": null,
+        "amount": "97675.53"
+      },
+      "extraction_warnings": [
+        "The invoice does not specify a quantity unit; qty_unit is null for all line items.",
+        "The P.O. NO. column contains 'SO' and the corresponding purchase order numbers 324904 and 324905 on separate lines. Both values are preserved in their respective fields.",
+        "The CUSTOMER P.O. NO. column is blank throughout the document.",
+        "The printed total of USD 97675.53 is preserved without adjustment."
+      ],
+      "pages": [
+        9
+      ],
+      "date": "2026-09-09",
+      "shipment": {
+        "vessel": "FV634N MSC NELA"
+      },
+      "terms": {
+        "freight_terms": "Paid"
+      },
+      "containers": [],
+      "extraction": {
+        "method": "ai_builder_prompt",
+        "model_tier": "standard",
+        "chunk_ids": [
+          "c04"
+        ]
+      },
+      "doc_id": "d05"
+    }
+  ],
+  "skipped_pages": [
+    {
+      "page": 8,
+      "reason": "blank_template",
+      "detected_as": "factory_pack_declaration"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "CHUNK_WARNING",
+      "chunk_id": "c02",
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "message": "Page 4: The five printed line amounts sum to 71820.24 USD, while the printed invoice total is 71820.25 USD. All amounts are retained as printed."
+    }
+  ]
+}

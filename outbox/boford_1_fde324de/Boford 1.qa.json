@@ -1,0 +1,429 @@
+{
+  "source": {
+    "job_id": "boford_1_fde324de",
+    "file": "Boford 1.pdf",
+    "stem": "Boford 1",
+    "sha256": "fde324dea36446d4b4df8086e09508bdc2581dea0a1d09610b648975b36b0700",
+    "pages": 9
+  },
+  "qa_status": "warning",
+  "summary": {
+    "total_checks": 15,
+    "pass": 11,
+    "pass_with_tolerance": 3,
+    "warning": 1,
+    "fail": 0,
+    "warnings_count": 24
+  },
+  "checks": [
+    {
+      "id": "chk-d01-r09-row-ids",
+      "rule": "R09",
+      "doc_id": "d01",
+      "type": "row_identity_completeness",
+      "status": "pass",
+      "expected": "5",
+      "actual": "5",
+      "delta": "0 no item_no",
+      "pages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "chk-d02-r01-lines",
+      "rule": "R01",
+      "doc_id": "d02",
+      "type": "line_qty_x_price_vs_amount",
+      "status": "pass_with_tolerance",
+      "expected": "5 rows",
+      "actual": "5/5 ok (4 within rounding tol)",
+      "delta": "0",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "chk-d02-r02-total",
+      "rule": "R02",
+      "doc_id": "d02",
+      "type": "sum_lines_vs_printed_total",
+      "status": "pass_with_tolerance",
+      "expected": "71820.25",
+      "actual": "71820.24",
+      "delta": "-0.01",
+      "tolerance": "0.05",
+      "pages": [
+        4
+      ],
+      "message": "Line rounding delta -0.01 within tolerance; unrounded sum 71820.246 rounds exactly to printed total 71820.25."
+    },
+    {
+      "id": "chk-d02-r09-row-ids",
+      "rule": "R09",
+      "doc_id": "d02",
+      "type": "row_identity_completeness",
+      "status": "pass",
+      "expected": "5",
+      "actual": "5",
+      "delta": "0 no item_no",
+      "pages": [
+        4
+      ]
+    },
+    {
+      "id": "chk-d03-r04-packing",
+      "rule": "R04",
+      "doc_id": "d03",
+      "type": "packing_per_carton_x_cartons_vs_total",
+      "status": "pass",
+      "expected": "15 checks",
+      "actual": "15/15 ok",
+      "delta": "0",
+      "pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "chk-d03-r09-row-ids",
+      "rule": "R09",
+      "doc_id": "d03",
+      "type": "row_identity_completeness",
+      "status": "pass",
+      "expected": "5",
+      "actual": "5",
+      "delta": "0 no item_no",
+      "pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "chk-d04-r09-row-ids",
+      "rule": "R09",
+      "doc_id": "d04",
+      "type": "row_identity_completeness",
+      "status": "pass",
+      "expected": "5",
+      "actual": "5",
+      "delta": "0 no item_no",
+      "pages": [
+        7
+      ]
+    },
+    {
+      "id": "chk-d05-r08-lines",
+      "rule": "R08",
+      "doc_id": "d05",
+      "type": "line_qty_x_price_vs_amount",
+      "status": "pass_with_tolerance",
+      "expected": "6 rows",
+      "actual": "6/6 ok (6 within rounding tol)",
+      "delta": "0",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "chk-d05-r08-total",
+      "rule": "R08",
+      "doc_id": "d05",
+      "type": "sum_lines_vs_printed_total",
+      "status": "pass",
+      "expected": "97675.53",
+      "actual": "97675.53",
+      "delta": "0.00",
+      "tolerance": "0.06",
+      "pages": [
+        9
+      ],
+      "message": "Sum of printed line amounts equals printed total exactly."
+    },
+    {
+      "id": "chk-d05-r09-row-ids",
+      "rule": "R09",
+      "doc_id": "d05",
+      "type": "row_identity_completeness",
+      "status": "pass",
+      "expected": "6",
+      "actual": "6",
+      "delta": "0 no item_no",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "chk-pkg-r05-cross-qty",
+      "rule": "R05",
+      "doc_id": "package",
+      "type": "cross_doc_total_qty",
+      "status": "pass",
+      "expected": "supplier_invoice=31866",
+      "actual": "supplier_invoice=31866, packing_list=31866, fpd=31866",
+      "delta": "0",
+      "pages": []
+    },
+    {
+      "id": "chk-pkg-r05-cross-cartons",
+      "rule": "R05",
+      "doc_id": "package",
+      "type": "cross_doc_total_cartons",
+      "status": "pass",
+      "expected": "3846",
+      "actual": "3846",
+      "delta": "0",
+      "pages": []
+    },
+    {
+      "id": "chk-pkg-r06-gross-weight",
+      "rule": "R06",
+      "doc_id": "package",
+      "type": "cross_doc_gross_weight_kg",
+      "status": "warning",
+      "expected": "7162.000",
+      "actual": "12572.50",
+      "delta": "5410.500",
+      "pages": []
+    },
+    {
+      "id": "chk-pkg-r07-ht-vs-supplier-qty",
+      "rule": "R07",
+      "doc_id": "package",
+      "type": "ht_invoice_vs_supplier_invoice_sku_qty",
+      "status": "pass",
+      "expected": "total=31866 (4 SKUs)",
+      "actual": "total=31866 (4 SKUs)",
+      "delta": "0",
+      "pages": [],
+      "message": "Per-SKU qty exact match across both invoice tiers (amounts intentionally not compared)."
+    },
+    {
+      "id": "chk-pkg-r13-page-coverage",
+      "rule": "R13",
+      "doc_id": "package",
+      "type": "page_coverage_completeness",
+      "status": "pass",
+      "expected": "1..9",
+      "actual": "9/9 covered (skipped=[8])",
+      "delta": "0",
+      "pages": []
+    }
+  ],
+  "warnings": [
+    {
+      "code": "CHUNK_WARNING",
+      "chunk_id": "c02",
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "message": "Page 4: The five printed line amounts sum to 71820.24 USD, while the printed invoice total is 71820.25 USD. All amounts are retained as printed."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d01",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "message": "Sea waybill and both rider pages merged into one document."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d01",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "message": "Document explicitly marked DRAFT on page 1."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d01",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "message": "Second container FFAU2505695 begins on page 2 and continues on page 3; seal number FJ28940219 and SKU marks were associated with the same container."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d01",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "message": "Container FFAU2505695 lists two product descriptions under one combined shipment entry of 2888 cartons, 5410.500 kgs and 66.190 cu. m. Individual product carton counts, weights and measurements are not separately printed."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d01",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "message": "Total Items 3846 represents the aggregate carton count: 494 + 252 + 212 + 2888 = 3846."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d01",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "message": "The three separately printed gross weights for container TXGU7190507 sum to 7162.000 kgs. This is a calculated value, not a separately printed container total."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d01",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "message": "Product quantities of 8892, 9072 and 5088 PCS are calculated from printed carton counts and per-carton quantities; they are not explicitly printed as totals."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d01",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "message": "The two product descriptions under container FFAU2505695 are preserved as distinct line items without assigning unsupported individual carton quantities."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d01",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "message": "Place of receipt and shipment dates contain placeholder X characters and were recorded as null."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d01",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "message": "The document states 2 Two rider pages, both included in this extraction."
+    },
+    {
+      "code": "DATE_NOT_ISO",
+      "doc_id": "d02",
+      "pages": [
+        4
+      ],
+      "message": "Date not ISO YYYY-MM-DD: 'SEP 02, 2026'"
+    },
+    {
+      "code": "DATE_NOT_ISO",
+      "doc_id": "d03",
+      "pages": [
+        5,
+        6
+      ],
+      "message": "Date not ISO YYYY-MM-DD: 'SEP 02, 2026'"
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d04",
+      "pages": [
+        7
+      ],
+      "message": "The field labeled 'Total # of Cntrs in this shipment' contains the exact printed value '3846 CTNS'. This represents cartons rather than a container count. The printed value has been preserved without correction."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d04",
+      "pages": [
+        7
+      ],
+      "message": "Container blocks 3, 4, and 5 are unfilled templates and have been excluded from the containers array."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d04",
+      "pages": [
+        7
+      ],
+      "message": "The five product rows are preserved individually, including PO 232001 line 3, which appears in both containers."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d04",
+      "pages": [
+        7
+      ],
+      "message": "The document does not explicitly print a combined shipment total for cartons, pieces, CBM, or KGS. The totals object contains calculated sums of the two populated container totals."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d04",
+      "pages": [
+        7
+      ],
+      "message": "The shipper selection radio buttons appear unfilled; neither Seller nor Manufacturer is confirmed."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d04",
+      "pages": [
+        7
+      ],
+      "message": "The stuffing location Yes and No radio buttons appear unfilled; the selection cannot be determined."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d05",
+      "pages": [
+        9
+      ],
+      "message": "The invoice does not specify a quantity unit; qty_unit is null for all line items."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d05",
+      "pages": [
+        9
+      ],
+      "message": "The P.O. NO. column contains 'SO' and the corresponding purchase order numbers 324904 and 324905 on separate lines. Both values are preserved in their respective fields."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d05",
+      "pages": [
+        9
+      ],
+      "message": "The CUSTOMER P.O. NO. column is blank throughout the document."
+    },
+    {
+      "code": "EXTRACTION_NOTE",
+      "doc_id": "d05",
+      "pages": [
+        9
+      ],
+      "message": "The printed total of USD 97675.53 is preserved without adjustment."
+    },
+    {
+      "code": "MISSING_CROSS_DOC_METRIC",
+      "doc_id": "package",
+      "pages": [],
+      "message": "Incomplete transport.measurement_cbm across 1 doc(s); skipped cross-doc comparison."
+    }
+  ]
+}
