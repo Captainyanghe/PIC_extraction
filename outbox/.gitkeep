@@ -1,0 +1,1 @@
+# keep directory in git so GitHub Contents API list calls do not 404 when empty
